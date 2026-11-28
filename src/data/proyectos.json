@@ -6,6 +6,7 @@
   "proyectos": [
     {
       "id": "vhs-02",
+      "slug": "inv-lazaro",
       "titulo": "Inv. Lázaro",
       "categoria": "Ecommerce",
       "año": "2025",
@@ -72,6 +73,7 @@
     },
     {
       "id": "vhs-01",
+      "slug": "cheka",
       "titulo": "Cheka",
       "categoria": "Web & app",
       "año": "2026",

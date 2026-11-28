@@ -10,9 +10,11 @@ type Capa = { nombre: string; cerrar: () => void };
 
 const pila: Capa[] = [];
 
-export function abrirCapa(nombre: string, cerrar: () => void) {
+// url: la dirección que muestra la barra mientras la capa está abierta (ej. /proyectos/cheka
+// para el detalle, así se puede copiar y compartir). Al cerrarla, el historial devuelve la anterior.
+export function abrirCapa(nombre: string, cerrar: () => void, url = location.href) {
   pila.push({ nombre, cerrar });
-  history.pushState({ capas: pila.length }, '', location.href);
+  history.pushState({ capas: pila.length }, '', url);
 }
 
 export function cerrarCapa() {

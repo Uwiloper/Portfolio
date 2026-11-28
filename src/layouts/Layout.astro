@@ -22,21 +22,27 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  // Página de un proyecto: su id; el sitio abre su detalle al cargar
+  proyecto?: string;
 }
 const {
   title = "Wilmer Carrasco | Portafolio",
   description = "Wilmer Carrasco (Uwil), Developer & Designer. Desarrollo de software nativo y plataformas web modernas, con diseño gráfico y branding visual.",
   image = "/images/proyectos/lazaro-portada.jpg",
+  proyecto,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 ---
 
-<html lang="es" class="dark">
+<html lang="es" class="dark" data-proyecto={proyecto}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Página de un proyecto: la entrada base del historial pasa a ser /#proyectos (el carrete abre
+         en Proyectos y al cerrar el detalle se vuelve ahí); el detalle vuelve a poner su propia dirección -->
+    {proyecto && <script is:inline>history.replaceState(null, '', '/#proyectos'); document.documentElement.dataset.tituloBase = 'Wilmer Carrasco | Inicio';</script>}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Wilmer Carrasco" />

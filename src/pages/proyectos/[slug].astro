@@ -1,0 +1,24 @@
+---
+// Una dirección por proyecto (/proyectos/cheka, /proyectos/inv-lazaro): es el mismo portafolio con
+// ese proyecto abierto, pero con su propio título, descripción e imagen al compartir el enlace.
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Portafolio from '../../components/Portafolio.astro';
+
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos');
+  return proyectos.map((p) => ({ params: { slug: p.data.slug }, props: { proyecto: p.data } }));
+}
+
+const { proyecto } = Astro.props;
+const imagen = proyecto.detalle.portada.imagen || proyecto.imagen1;
+---
+
+<Layout
+  title={`${proyecto.titulo} · ${proyecto.categoria} | Wilmer Carrasco`}
+  description={proyecto.descripcion}
+  image={imagen}
+  proyecto={proyecto.id}
+>
+  <Portafolio />
+</Layout>
