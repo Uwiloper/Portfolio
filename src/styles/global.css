@@ -269,11 +269,6 @@
 /* ==================================================== */
 /* CAPA 1: IMÁGENES DE FONDO EN B&N (FIJAS Y SUAVES)    */
 /* ==================================================== */
-@keyframes slowFade {
-  0%, 100% { opacity: 0; }
-  15%, 30% { opacity: 0.25; }
-  45% { opacity: 0; }
-}
 
 .bg-project-image {
   position: absolute;
@@ -283,11 +278,11 @@
   object-fit: cover;
   filter: grayscale(100%) brightness(20%) contrast(120%);
   opacity: 0;
-  animation: slowFade 15s infinite;
+  transition: opacity 2.25s ease-in-out;
   pointer-events: none;
 }
-
-/* La duración y el retraso de cada imagen los pone Layout.astro según cuántas haya (y redefine slowFade) */
+/* Layout.astro alterna dos <img>: la de .visible es la que se ve */
+.bg-project-image.visible { opacity: .25; }
 
 /* ==================================================== */
 /* CAPA 2: EFECTOS VHS DE FONDO                         */
@@ -310,20 +305,37 @@
   );
 }
 
+/* Las líneas bajan moviendo una capa (transform), no el fondo: animar background-position
+   repintaba la pantalla entera 60 veces por segundo, y en el celular eso lo trababa todo */
 .scanlines {
   position: fixed;
   inset: 0;
   z-index: 16;
   pointer-events: none;
   opacity: var(--scanlines-opacity);
+  overflow: hidden;
+}
+.scanlines::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -4px; bottom: 0;
   background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 51%);
   background-size: 100% 4px;
   animation: scanlinesAnim 0.2s linear infinite;
+  will-change: transform;
 }
 
 @keyframes scanlinesAnim {
-  0% { background-position: 0 0; }
-  100% { background-position: 0 4px; }
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+/* Estática: en escritorio, suave (blur) y mezclada con "screen". En el celular el blur y la mezcla
+   sobre toda la pantalla cuestan demasiado (sobre fondo oscuro, sin "screen" se ve casi igual) */
+#vhs-canvas { filter: blur(1px); mix-blend-mode: screen; }
+@media (max-width: 1023px) {
+  #vhs-canvas { filter: none; mix-blend-mode: normal; }
+  .vhs-hud-container { mix-blend-mode: normal !important; }
 }
 
 .wobbley {

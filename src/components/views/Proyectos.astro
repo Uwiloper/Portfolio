@@ -531,6 +531,7 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
   // Ancho de una copia de la lista: el scroll se mantiene entre la 2.ª y la 3.ª copia
   const COPIAS = Number(track?.dataset.copias) || 3;
   const anchoCopia = () => (track ? track.scrollWidth / COPIAS : 0);
+  let scrollActual = 0;
 
   if (track) {
     targetScroll = anchoCopia();
@@ -588,24 +589,43 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
   // (otra vista del visor, la colección o el detalle) y startCarousel() lo reanuda.
   let carouselRunning = false;
 
+  // Medidas en unidades del scroll, tomadas UNA vez (y al cambiar de tamaño): leer el layout en cada
+  // cuadro después de mover el scroll obligaba al navegador a recalcularlo 60 veces por segundo,
+  // y en el celular eso trababa todo. offsetLeft no cambia con la escala de cada cinta ni con el zoom.
+  let medidas: { set: number; mitad: number; centros: number[] } | null = null;
+  const medir = () => {
+    if (!container || !track) return null;
+    return {
+      set: anchoCopia(),
+      mitad: container.clientWidth / 2,
+      centros: Array.from(items, (item) => item.offsetLeft + item.offsetWidth / 2),
+    };
+  };
+  window.addEventListener('resize', () => { medidas = null; });
+
   function updateCarousel() {
     if (!container || !track) return;
-    if (container.offsetParent === null) { carouselRunning = false; return; }
+    if (container.offsetParent === null) { carouselRunning = false; medidas = null; return; }
+    medidas ??= medir();
+    if (!medidas) return;
     if (!isPaused && !isDragging) targetScroll += 0.6;
     // Saltos invisibles de una copia entera, hacia atrás al avanzar y hacia adelante al arrastrar a la izquierda
-    const set = anchoCopia();
+    const set = medidas.set;
     if (targetScroll >= set * 2) {
       targetScroll -= set;
-      container.scrollLeft -= set;
+      scrollActual -= set;
     } else if (targetScroll < set) {
       targetScroll += set;
-      container.scrollLeft += set;
+      scrollActual += set;
     }
-    container.scrollLeft += (targetScroll - container.scrollLeft) * 0.08;
-    const { centro: centerX, ancho } = enPantalla(container);
-    const maxDist = ancho / 2;
-    items.forEach(item => {
-      const dist = Math.abs(centerX - enPantalla(item).centro);
+    // El scroll se lleva en una variable propia: leer scrollLeft también obliga a medir
+    scrollActual += (targetScroll - scrollActual) * 0.08;
+    container.scrollLeft = scrollActual;
+    const centerX = scrollActual + medidas.mitad;
+    const maxDist = medidas.mitad;
+    const centros = medidas.centros;
+    items.forEach((item, k) => {
+      const dist = Math.abs(centerX - centros[k]);
       let scale = 1.25 - (dist / maxDist) * 0.5; 
       scale = Math.max(0.75, Math.min(1.25, scale));
       item.style.transform = `scale(${scale})`;
@@ -621,6 +641,8 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
       targetScroll = anchoCopia();
       container.scrollLeft = targetScroll;
     }
+    scrollActual = container.scrollLeft;
+    medidas = null;
     carouselRunning = true;
     requestAnimationFrame(updateCarousel);
   }

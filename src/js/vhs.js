@@ -28,6 +28,8 @@ export class RealVHSEffect {
         requestAnimationFrame((t) => this.loop(t));
     }
 
+    // Resolución completa (en CSS px): a media resolución el navegador deja de pintarlo con la GPU
+    // y lo pasa a la CPU, que es mucho peor en el celular
     resize() {
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
@@ -71,10 +73,12 @@ export class RealVHSEffect {
     renderTrackingNoise() {
         if (this.config.tapeAge <= 0) return;
 
-        let posy1 = 200;
+        // A media resolución las medidas van a la mitad para que se vea igual en pantalla
+        const k = this.canvas.width / window.innerWidth;
+        let posy1 = 200 * k;
         let posy2 = this.canvas.height;
-        let posy3 = this.canvas.height - 200;
-        const radius = 2;
+        let posy3 = this.canvas.height - 200 * k;
+        const radius = Math.max(1, Math.round(2 * k));
 
         this.ctx.fillStyle = `rgba(255, 255, 255, 0.8)`;
 

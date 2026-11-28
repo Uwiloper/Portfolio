@@ -11,11 +11,8 @@ const porProyecto = proyectosData.proyectos.map((p) =>
   [p.detalle?.portada?.imagen, ...(p.detalle?.contraportada?.fotos ?? []).slice(0, 2)].filter((src): src is string => !!src));
 const fondos = Array.from({ length: Math.max(0, ...porProyecto.map((l) => l.length)) }, (_, i) => porProyecto.map((l) => l[i]))
   .flat().filter((src): src is string => !!src);
-// Cada imagen aparece 5 s; el ciclo dura 5 s × cuántas haya (los % del fundido se calculan para ese ciclo)
-const PASO = 5;
-const ciclo = Math.max(1, fondos.length) * PASO;
-const pct = (s: number) => `${Math.min(100, (s / ciclo) * 100).toFixed(2)}%`;
-const fundidoFondo = `@keyframes slowFade { 0%, 100% { opacity: 0; } ${pct(2.25)}, ${pct(4.5)} { opacity: .25; } ${pct(6.75)} { opacity: 0; } }`;
+// Cada 5 s entra la siguiente con un fundido. Solo hay DOS <img> (la que se ve y la que entra):
+// con una por imagen, el celular componía 6 capas a pantalla completa en cada cuadro.
 
 // Permite que las páginas que usen este layout le pasen un título personalizado
 interface Props {
@@ -239,14 +236,31 @@ const imageURL = new URL(image, Astro.site);
     </script>
 
     <div id="layer-1-bg" class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-      {fondos.map((src, i) => (
-        <img src={src} class="bg-project-image" alt="" decoding="async" style={`animation-duration: ${ciclo}s; animation-delay: ${i * PASO}s`} />
-      ))}
+      <img src={fondos[0]} class="bg-project-image visible" alt="" decoding="async" data-fondos={JSON.stringify(fondos)} />
+      <img class="bg-project-image" alt="" decoding="async" />
     </div>
-    <style is:inline set:html={fundidoFondo}></style>
+    <script is:inline>
+      // Fundido entre dos imágenes: la oculta carga la siguiente y, ya decodificada, aparece
+      (() => {
+        const [a, b] = document.querySelectorAll('.bg-project-image');
+        const fondos = JSON.parse(a.dataset.fondos || '[]');
+        if (fondos.length < 2) return;
+        let i = 0, visible = a, oculta = b;
+        setInterval(() => {
+          if (document.hidden) return;
+          i = (i + 1) % fondos.length;
+          oculta.src = fondos[i];
+          (oculta.decode ? oculta.decode() : Promise.resolve()).catch(() => {}).then(() => {
+            oculta.classList.add('visible');
+            visible.classList.remove('visible');
+            [visible, oculta] = [oculta, visible];
+          });
+        }, 5000);
+      })();
+    </script>
 
     <div id="layer-2-vhs" class="fixed inset-0 z-10 pointer-events-none wobbley">
-      <canvas id="vhs-canvas" class="w-full h-full opacity-30 mix-blend-screen" style="filter: blur(1px);"></canvas>
+      <canvas id="vhs-canvas" class="w-full h-full opacity-30"></canvas>
       <div class="scanlines"></div>
       <div class="crt-vignette"></div>
 
