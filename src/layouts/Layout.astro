@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import contacto from '../data/contacto.json';
 import proyectosData from '../data/proyectos.json';
+// Visitas y velocidad real en los dispositivos de quienes entran (se activan en el panel de Vercel)
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 // Firma del preloader: la misma frase que cierra Contacto
 const lema = contacto.frase || 'Just tasteful';
@@ -307,5 +310,7 @@ const imageURL = new URL(image, Astro.site);
         if (timerElement) timerElement.textContent = `${h}:${m}:${s}`;
       }, 1000);
     </script>
+    <Analytics />
+    <SpeedInsights />
   </body>
 </html>
