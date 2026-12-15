@@ -7,33 +7,33 @@ import CameraFrame from '../CameraFrame.astro';
 const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
 ---
 
-<article class="camera-focus-view relative w-full h-full flex flex-col justify-start lg:justify-center p-4 pt-14 lg:pt-0 pb-44 lg:pb-0 z-10 select-none">
+<article class="camera-focus-view relative w-full h-full flex flex-col justify-start lg:justify-center p-4 pt-14 lg:pt-0 pb-movil lg:pb-0 overflow-y-auto lg:overflow-visible scrollbar-hide z-10 select-none">
   
   <!-- data-reel-ignorar-rueda: la rueda (o el deslizar del touchpad) aquí recorre las experiencias, no cambia de sección -->
-  <div id="exp-caja" class="max-w-[700px] w-full mx-auto relative p-4 sm:p-8" data-reel-ignorar-rueda>
+  <div id="exp-caja" class="max-w-[700px] w-full mx-auto my-auto lg:my-0 relative p-4 sm:p-8" data-reel-ignorar-rueda>
     
     <CameraFrame />
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mt-2">
       
       <!-- COLUMNA IZQUIERDA: Menú de Archivos (SLIDER) -->
-      <div class="lg:col-span-5 flex flex-col relative w-full group">
+      <div class="lg:col-span-5 flex flex-col relative w-full group px-11 lg:px-0" data-gesto-propio>
         
         <!-- Flecha Anterior (SVG) -->
-        <button class={`scroll-prev-btn absolute -left-6 top-1/2 -translate-y-1/2 lg:static lg:translate-y-0 lg:left-auto lg:w-full lg:mb-1 z-20 flex items-center justify-center p-2 lg:p-1 text-white/30 hover:text-pink-500 transition-colors pointer-events-auto bg-black/80 lg:bg-transparent rounded-full lg:rounded-none border border-white/10 lg:border-none ${hideArrowsOnWeb}`}>
-           <svg viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3 rotate-180 lg:rotate-[-90deg]">
+        <button aria-label="Experiencia anterior" class={`scroll-prev-btn absolute left-0 top-0 w-11 h-[72px] lg:h-auto lg:static lg:translate-y-0 lg:left-auto lg:w-full lg:mb-1 z-20 flex items-center justify-center p-2 lg:p-1 text-pink-500 lg:text-white/30 hover:text-pink-500 disabled:opacity-25 lg:disabled:opacity-100 transition-colors pointer-events-auto ${hideArrowsOnWeb}`}>
+           <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 lg:w-3 lg:h-3 rotate-180 lg:rotate-[-90deg]">
              <path d="M8 5v14l11-7z"/>
            </svg>
         </button>
 
-        <div id="exp-tab-slider" class="slider-mask flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto snap-x snap-mandatory lg:snap-y scroll-smooth scrollbar-hide w-full lg:h-[192px] relative z-10 px-1 lg:px-0">
+        <div id="exp-tab-slider" class="slider-mask flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto snap-x snap-mandatory lg:snap-y scroll-smooth scrollbar-hide w-full lg:h-[192px] relative z-10">
           {data.trabajos.map((trabajo, index) => (
             <button 
-              class={`exp-tab snap-center lg:snap-start flex-shrink-0 w-[62%] lg:w-full h-[72px] text-left flex flex-col justify-center p-3 border-l-2 transition-all duration-300 pointer-events-auto ${index === 0 ? 'border-pink-500 bg-white/5' : 'border-white/10 hover:border-white/40 hover:bg-white/5'}`}
+              class={`exp-tab snap-center lg:snap-start flex-shrink-0 w-full h-[72px] text-left flex flex-col justify-center p-3 border-l-2 transition-all duration-300 pointer-events-auto ${index === 0 ? 'border-pink-500 bg-white/5' : 'border-white/10 hover:border-white/40 hover:bg-white/5'}`}
               data-target={trabajo.id}
             >
               <span class={`font-mono text-[9px] md:text-[10px] tracking-widest mb-1 transition-colors whitespace-nowrap overflow-hidden text-ellipsis ${index === 0 ? 'text-pink-400' : 'text-white/40'}`}>
-                > {trabajo.periodo}
+                > {trabajo.periodo}<span class="lg:hidden text-white/40"> · {index + 1}/{data.trabajos.length}</span>
               </span>
               <span class={`font-display text-sm md:text-base uppercase tracking-wider transition-colors whitespace-nowrap overflow-hidden text-ellipsis ${index === 0 ? 'text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]' : 'text-white/60'}`}>
                 {trabajo.empresa}
@@ -43,8 +43,8 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
         </div>
 
         <!-- Flecha Siguiente (SVG) -->
-        <button class={`scroll-next-btn absolute -right-6 top-1/2 -translate-y-1/2 lg:static lg:translate-y-0 lg:right-auto lg:w-full lg:mt-1 z-20 flex items-center justify-center p-2 lg:p-1 text-white/30 hover:text-pink-500 transition-colors pointer-events-auto bg-black/80 lg:bg-transparent rounded-full lg:rounded-none border border-white/10 lg:border-none ${hideArrowsOnWeb}`}>
-           <svg viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3 lg:rotate-90">
+        <button aria-label="Experiencia siguiente" class={`scroll-next-btn absolute right-0 top-0 w-11 h-[72px] lg:h-auto lg:static lg:translate-y-0 lg:right-auto lg:w-full lg:mt-1 z-20 flex items-center justify-center p-2 lg:p-1 text-pink-500 lg:text-white/30 hover:text-pink-500 disabled:opacity-25 lg:disabled:opacity-100 transition-colors pointer-events-auto ${hideArrowsOnWeb}`}>
+           <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 lg:w-3 lg:h-3 lg:rotate-90">
              <path d="M8 5v14l11-7z"/>
            </svg>
         </button>
@@ -63,7 +63,7 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
               ROL: <span class="text-white">{trabajo.rol}</span>
             </h3>
             
-            <p class="font-sans text-white/80 text-xs md:text-sm leading-relaxed font-light mb-4">
+            <p class="font-sans text-white/80 text-[13px] md:text-sm leading-relaxed font-light mb-4">
               {trabajo.descripcion}
             </p>
 
@@ -72,7 +72,7 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
                 href={trabajo.botonUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="glitch-action-link group inline-flex items-center gap-2 font-mono text-xs md:text-sm text-white uppercase tracking-widest mb-4 pointer-events-auto w-max"
+                class="glitch-action-link group inline-flex items-center gap-2 font-mono text-xs md:text-sm text-white uppercase tracking-widest mb-1 sm:mb-4 min-h-11 sm:min-h-0 pointer-events-auto w-max"
               >
                 {/* Flecha SVG del botón */}
                 <svg viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5 md:w-3 md:h-3 text-pink-500 group-hover:drop-shadow-[0_0_8px_rgba(236,72,153,1)] transition-all">
@@ -100,10 +100,6 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
 </article>
 
 <style>
-  .slider-mask {
-    mask-image: linear-gradient(to right, black 85%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
-  }
   @media (min-width: 1024px) {
     .slider-mask {
       mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
@@ -130,17 +126,17 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
     tabs.forEach(t => {
       t.classList.remove('border-pink-500', 'bg-white/5');
       t.classList.add('border-white/10');
-      t.querySelector('span:first-child')?.classList.replace('text-pink-400', 'text-white/40');
-      t.querySelector('span:last-child')?.classList.replace('text-white', 'text-white/60');
-      t.querySelector('span:last-child')?.classList.remove('drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]');
+      t.querySelector(':scope > span:first-child')?.classList.replace('text-pink-400', 'text-white/40');
+      t.querySelector(':scope > span:last-child')?.classList.replace('text-white', 'text-white/60');
+      t.querySelector(':scope > span:last-child')?.classList.remove('drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]');
     });
 
     // Activar la pestaña seleccionada
     selectedTab.classList.remove('border-white/10');
     selectedTab.classList.add('border-pink-500', 'bg-white/5');
-    selectedTab.querySelector('span:first-child')?.classList.replace('text-white/40', 'text-pink-400');
-    selectedTab.querySelector('span:last-child')?.classList.replace('text-white/60', 'text-white');
-    selectedTab.querySelector('span:last-child')?.classList.add('drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]');
+    selectedTab.querySelector(':scope > span:first-child')?.classList.replace('text-white/40', 'text-pink-400');
+    selectedTab.querySelector(':scope > span:last-child')?.classList.replace('text-white/60', 'text-white');
+    selectedTab.querySelector(':scope > span:last-child')?.classList.add('drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]');
 
     // Cambiar contenido visible
     const targetId = selectedTab.getAttribute('data-target');
@@ -156,6 +152,10 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
         content.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
       }
     });
+
+    // En el celular las flechas se apagan en los extremos
+    prevBtns.forEach(b => { (b as HTMLButtonElement).disabled = index === 0; });
+    nextBtns.forEach(b => { (b as HTMLButtonElement).disabled = index === tabs.length - 1; });
 
     // Centrar la pestaña en el contenedor visible
     selectedTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -178,6 +178,21 @@ const hideArrowsOnWeb = data.trabajos.length <= 2 ? 'lg:hidden' : 'lg:flex';
       if (activeIndex < tabs.length - 1) activateTab(activeIndex + 1);
     });
   });
+
+  prevBtns.forEach(b => { (b as HTMLButtonElement).disabled = true; });
+
+  // Celular: cada experiencia ocupa todo el ancho; al deslizar la tarjeta cambia también el texto de abajo
+  const slider = document.getElementById('exp-tab-slider');
+  let finScroll = 0;
+  slider?.addEventListener('scroll', () => {
+    if (window.innerWidth >= 1024) return;
+    clearTimeout(finScroll);
+    finScroll = window.setTimeout(() => {
+      const paso = tabs.length > 1 ? (tabs[1] as HTMLElement).offsetLeft - (tabs[0] as HTMLElement).offsetLeft : 0;
+      const i = paso ? Math.round(slider.scrollLeft / paso) : 0;
+      if (i !== activeIndex) activateTab(i);
+    }, 110);
+  }, { passive: true });
 
   // Rueda o deslizar del touchpad dentro del cuadro: pasa a la experiencia anterior/siguiente.
   // Un gesto = un paso; mientras sigan llegando eventos del mismo gesto (inercia) no se avanza más.

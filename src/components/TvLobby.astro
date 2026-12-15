@@ -317,17 +317,19 @@ const pila = cintas.map((c, i) => {
   }
 
   @media (max-width: 640px) {
-    .tv { --alto-vhs: 24px; }
+    .tv { --alto-vhs: 32px; margin-bottom: auto; }
     .tv-pila { margin: 0 6px -3px; }
     .vhs { width: 32%; padding: 0 3%; }
-    .vhs-etiqueta { font-size: 8.5px; }
+    .vhs-etiqueta { font-size: 10px; }
     .tv-gabinete { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px; border-radius: 14px; }
     .tv-marco { padding: 7px; }
     .tv-panel { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0; }
     .tv-modelo, .tv-rejilla { display: none; }
-    .tv-marca { font-size: 13px; }
     .tv-botones { flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-    .tv-btn, .tv-power { font-size: 7px; letter-spacing: .06em; padding: 7px 4px; }
+    .tv-btn, .tv-power { font-size: 9px; letter-spacing: .02em; padding: 0 4px; min-height: 44px; }
+    /* La marca cede su lugar: los botones usan todo el ancho */
+    .tv-marca { display: none; }
+    .tv-pie { display: none; }
     .tv-osd { font-size: 9px; }
     .tv-portada-play { font-size: 9px; }
     .tv-azul { gap: 8px; }

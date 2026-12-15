@@ -6,7 +6,7 @@ import CameraFrame from '../CameraFrame.astro';
 const tieneHabilidades = data.habilidades && data.habilidades.length > 0;
 ---
 
-<article class="camera-focus-view relative w-full h-full flex flex-col justify-start lg:justify-center items-center p-4 pt-14 lg:pt-0 pb-44 lg:pb-0 overflow-y-auto lg:overflow-hidden z-10 select-none">
+<article class="camera-focus-view relative w-full h-full flex flex-col justify-start lg:justify-center items-center p-4 pt-14 lg:pt-0 pb-movil lg:pb-0 overflow-y-auto lg:overflow-hidden z-10 select-none">
   
   <div class="max-w-[540px] w-full relative p-4 sm:p-6 my-auto">
     
@@ -34,12 +34,12 @@ const tieneHabilidades = data.habilidades && data.habilidades.length > 0;
           </h1>
         )}
         {data.puesto && (
-          <p class="font-mono text-pink-500 text-[9px] sm:text-[10px] tracking-[0.25em] uppercase mt-1 mb-2">
+          <p class="font-mono text-pink-500 text-[10px] tracking-[0.25em] uppercase mt-1 mb-2">
             {data.puesto}
           </p>
         )}
         {data.descripcion && (
-          <p class="font-sans text-white/80 text-[11px] sm:text-xs leading-relaxed font-light">
+          <p class="font-sans text-white/80 text-[13px] sm:text-xs leading-relaxed font-light">
             {data.descripcion}
           </p>
         )}
@@ -55,7 +55,7 @@ const tieneHabilidades = data.habilidades && data.habilidades.length > 0;
           </h2>
         )}
         
-        <div class="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-x-6 gap-y-4">
+        <div class="grid grid-cols-4 justify-items-center gap-x-8 gap-y-5 sm:flex sm:flex-wrap sm:justify-start sm:gap-x-6 sm:gap-y-4">
           {data.habilidades.map((skill) => (
             <IconoSkill icono={skill.icono} nombre={skill.nombre} />
           ))}

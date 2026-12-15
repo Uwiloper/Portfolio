@@ -378,9 +378,17 @@
 .vhs-hud-container {
   font-family: 'Press Start 2P', monospace;
   /* Móvil: el HUD es fondo; chico y tenue para no competir con el contenido */
-  padding: 14px 16px;
+  padding: 14px 16px calc(var(--barra) + env(safe-area-inset-bottom, 0px) + 20px);
   opacity: .55;
 }
+/* Barra de secciones del celular (ReelNavbar.astro): su alto y el aire que le dejan las vistas (barra + HUD) */
+:root { --barra: 66px; }
+/* Deslizar a los lados cambia de sección: que el navegador no lo tome como "atrás/adelante" */
+html, body { overscroll-behavior: none; }
+@media (max-width: 1023px) { #main-layout { touch-action: pan-y pinch-zoom; } }
+/* Celular acostado: casi no hay alto, el logo y la fecha de abajo ceden el sitio al contenido */
+@media (max-width: 1023px) and (max-height: 480px) { .hud-inf { visibility: hidden; } .pb-movil { padding-bottom: calc(var(--barra) + 20px); } }
+@media (max-width: 1023px) { .pb-movil { padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom, 0px) + 50px); } }
 .hud-sup { font-size: 10px; }
 .hud-inf { font-size: 9px; }
 /* Logo UWIL limpio como fuente de un solo carácter (U+E000): los efectos del HUD son text-shadow,
@@ -391,7 +399,7 @@
 }
 .hud-logo { font-family: 'Uwil Logo'; font-size: 1.6em; line-height: 0; letter-spacing: 0; }
 @media (min-width: 768px) {
-  .vhs-hud-container { padding: 28px 32px; opacity: .8; }
+  .vhs-hud-container { padding: 28px 32px calc(var(--barra) + 20px); opacity: .8; }
   .hud-sup { font-size: 16px; }
   .hud-inf { font-size: 13px; }
 }

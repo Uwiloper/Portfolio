@@ -24,10 +24,10 @@ const MOSTRAR_DECK = false;
 ---
 
 <article class:list={[
-  'camera-focus-view relative w-full h-full flex flex-col items-center justify-start gap-4 p-4 pt-14 pb-44 z-10 select-none overflow-y-auto scrollbar-hide',
+  'camera-focus-view relative w-full h-full flex flex-col items-center justify-start gap-4 p-4 pt-14 pb-movil z-10 select-none overflow-y-auto scrollbar-hide',
   MOSTRAR_DECK && !vcr ? 'lg:pt-6 lg:pb-6' : 'lg:justify-center lg:pt-0 lg:pb-0',
 ]}>
-  <header class="w-full max-w-[640px] border-b border-white/10 pb-2 shrink-0">
+  <header class="mt-auto lg:mt-0 w-full max-w-[640px] border-b border-white/10 pb-2 shrink-0">
     <h2 class="font-display text-xl md:text-2xl text-white uppercase tracking-widest italic drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
       {MOSTRAR_DECK && !vcr ? playlist.tituloPlaylist : tv.titulo}
     </h2>

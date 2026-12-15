@@ -46,7 +46,7 @@ const imageURL = new URL(image, Astro.site);
 <html lang="es" class="dark" data-proyecto={proyecto}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Página de un proyecto: la entrada base del historial pasa a ser /#proyectos (el carrete abre
          en Proyectos y al cerrar el detalle se vuelve ahí); el detalle vuelve a poner su propia dirección -->
     {proyecto && <script is:inline>history.replaceState(null, '', '/#proyectos'); document.documentElement.dataset.tituloBase = 'Wilmer Carrasco | Inicio';</script>}

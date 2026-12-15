@@ -8,9 +8,9 @@ const tieneRedes = data.redes && data.redes.length > 0;
 const opacidad = data.opacidadFirma || "1";
 ---
 
-<article class="camera-focus-view relative w-full h-full flex flex-col justify-start lg:justify-center p-4 pt-14 lg:pt-0 pb-52 lg:pb-0 z-10 select-none">
+<article class="camera-focus-view relative w-full h-full flex flex-col justify-start lg:justify-center p-4 pt-14 lg:pt-0 pb-movil lg:pb-0 overflow-y-auto lg:overflow-visible scrollbar-hide z-10 select-none">
   
-  <div class="max-w-[700px] w-full mx-auto relative p-6 sm:p-8 flex flex-col justify-center min-h-[400px]">
+  <div class="max-w-[700px] w-full mx-auto my-auto lg:my-0 relative p-5 sm:p-8 flex flex-col justify-center lg:min-h-[400px]">
     
     <CameraFrame />
 
@@ -26,7 +26,7 @@ const opacidad = data.opacidadFirma || "1";
       )}
 
       {data.descripcion && (
-        <p class="font-sans text-white/80 text-xs md:text-sm leading-relaxed font-light">
+        <p class="font-sans text-white/80 text-[13px] md:text-sm leading-relaxed font-light">
           {data.descripcion}
         </p>
       )}
@@ -36,22 +36,22 @@ const opacidad = data.opacidadFirma || "1";
         <div class="group flex flex-row items-center justify-between p-3 sm:p-4 md:p-5 border border-white/10 bg-black/40 hover:border-pink-500 hover:bg-white/5 transition-all duration-300 pointer-events-auto w-full gap-3">
           
           <div class="flex flex-col text-left min-w-0 flex-1">
-            <span class="font-mono text-[9px] text-cyan-400 uppercase tracking-widest mb-1 flex-shrink-0">
+            <span class="correo-rotulo font-mono text-[10px] sm:text-[9px] text-cyan-400 uppercase tracking-widest mb-1 flex-shrink-0" aria-live="polite">
               > E-MAIL
             </span>
             <a 
               href={`mailto:${data.correo}`}
               title={data.correo}
-              class="font-display text-xs sm:text-base md:text-xl text-white tracking-widest hover:text-pink-400 transition-colors drop-shadow-[0_0_5px_rgba(255,255,255,0.2)] truncate block w-full"
+              class="font-display text-[clamp(10.5px,3.3vw,14px)] sm:text-base md:text-xl text-white tracking-wider sm:tracking-widest py-1.5 -my-1.5 sm:py-0 sm:my-0 hover:text-pink-400 transition-colors drop-shadow-[0_0_5px_rgba(255,255,255,0.2)] truncate block w-full"
             >
               {data.correo}
             </a>
           </div>
 
           <button 
-            class="copy-btn flex-shrink-0 flex items-center justify-center p-2 sm:p-2.5 border border-white/20 bg-transparent hover:bg-pink-500 hover:border-pink-500 text-white/50 hover:text-white transition-all cursor-pointer"
+            class="copy-btn flex-shrink-0 flex items-center justify-center w-11 h-11 sm:w-auto sm:h-auto sm:p-2.5 border border-white/20 bg-transparent hover:bg-pink-500 hover:border-pink-500 text-white/50 hover:text-white transition-all cursor-pointer"
             data-copy={data.correo}
-            title="Copiar correo"
+            title="Copiar correo" aria-label="Copiar correo"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 md:w-5 md:h-5">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -68,7 +68,7 @@ const opacidad = data.opacidadFirma || "1";
         
         <!-- Iconos de Redes Sociales (Siempre 100% visibles) -->
         {tieneRedes && (
-          <div class="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-6 order-1 sm:order-none">
+          <div class="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-6 order-1 sm:order-none">
             {data.redes.map((red) => (
               <IconoSkill icono={red.icono} nombre={red.nombre} href={red.url} size="md" />
             ))}
@@ -99,6 +99,8 @@ const opacidad = data.opacidadFirma || "1";
       e.preventDefault();
       const textToCopy = btn.getAttribute('data-copy');
       const labelElement = btn.querySelector('.copy-label');
+      // En el celular el botón es solo el ícono: el aviso sale en el rótulo del correo
+      const rotulo = btn.parentElement?.querySelector('.correo-rotulo');
       
       if (!textToCopy) return;
 
@@ -109,6 +111,7 @@ const opacidad = data.opacidadFirma || "1";
         btn.querySelector('svg')?.classList.add('text-white');
         
         if (labelElement) {
+          if (rotulo && window.innerWidth < 640) rotulo.textContent = '> COPIADO ✓';
           labelElement.textContent = 'COPIADO';
           labelElement.classList.add('text-white');
         }
@@ -117,6 +120,7 @@ const opacidad = data.opacidadFirma || "1";
           btn.classList.remove('bg-pink-500', 'border-pink-500');
           btn.querySelector('svg')?.classList.remove('text-white');
           if (labelElement) {
+            if (rotulo) rotulo.textContent = '> E-MAIL';
             labelElement.textContent = 'Copiar';
             labelElement.classList.remove('text-white');
           }
