@@ -21,13 +21,16 @@
       "id": "exp-imagenartis",
       "periodo": "2020 - Presente",
       "empresa": "Imagenartis",
-      "rol": "Diseñador Gráfico",
-      "descripcion": "Gestión de identidad visual corporativa y personalización vehicular (custom wraps) en vinilo de alta resistencia. Optimización de layouts para impresión de gran formato.",
+      "rol": "Diseñador Gráfico y Web",
+      "descripcion": "Identidad visual y rotulación vehicular en vinilo, con artes listos para impresión de gran formato. También diseñé y desarrollé su web: servicios, galería con antes y después y cotización por WhatsApp.",
       "botonTexto": "Visitar",
-      "botonUrl": "https://imagenartis.odoo.com",
+      "botonUrl": "https://imagenartis.com",
       "tecnologias": [
         { "nombre": "Illustrator", "icono": "/icons/illustrator.svg" },
-        { "nombre": "Photoshop", "icono": "/icons/photoshop.svg" }
+        { "nombre": "Photoshop", "icono": "/icons/photoshop.svg" },
+        { "nombre": "Astro", "icono": "/icons/astro.svg" },
+        { "nombre": "TailwindCss", "icono": "/icons/tailwindcss.svg" },
+        { "nombre": "Cloudflare", "icono": "/icons/cloudflare.svg" }
       ]
     },
     {
