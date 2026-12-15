@@ -143,6 +143,80 @@
           ]
         }
       }
+    },
+    {
+      "id": "vhs-03",
+      "slug": "imagenartis",
+      "imagenSocial": "/images/proyectos/imagenartis-social.jpg",
+      "titulo": "Imagenartis",
+      "categoria": "Rotulación y web",
+      "año": "2026",
+      "colorPrincipal": "#e11f30",
+      "imagen1": "/images/vhs/imagenartis-vhs1.webp",
+      "imagen2": "/images/vhs/imagenartis-vhs2.webp",
+      "descripcion": "Diseño para rotulación de vehículos y locales, y la web del taller: servicios, galería de trabajos y cotización por WhatsApp.",
+      "estilo": {
+        "tema": "taller",
+        "paleta": {
+          "primario": "#d3162a",
+          "secundario": "#0f6fa8",
+          "fondo": "#dfe1df",
+          "panel": "#f4f4f1",
+          "texto": "#17181a"
+        },
+        "tipografia": {
+          "googleFonts": "Barlow+Condensed:ital,wght@0,700;1,800;1,900&family=Barlow:wght@400;600",
+          "titulo": "'Barlow Condensed', 'Joyride', sans-serif",
+          "etiquetas": "'Barlow Condensed', 'Arial Narrow', sans-serif",
+          "texto": "'Barlow', system-ui, sans-serif"
+        },
+        "etiquetas": {
+          "sinopsis": "El encargo",
+          "reto": "La instalación",
+          "resultados": "En la calle",
+          "tech": "Herramientas"
+        },
+        "sello": "Listo para rodar",
+        "etiquetaFoto": "PLIEGO"
+      },
+      "detalle": {
+        "lomo": {
+          "codigo": "PR-003",
+          "subtitulo": "Rotulación, letreros y web"
+        },
+        "portada": {
+          "imagen": "/images/proyectos/imagenartis-portada.webp",
+          "textoBoton": "VISITAR",
+          "linkBoton": "https://imagenartis.com",
+          "director": "Uwil"
+        },
+        "contraportada": {
+          "badge": "",
+          "badgeIcono": "",
+          "fraseItalica": "Un camión blanco no le dice nada a nadie. Hasta que sale del taller con una marca encima.",
+          "sinopsis": "Imagenartis es un taller de rotulación de La Victoria, Lima, que trabaja desde el año 2000. Ahí diseño identidad y gráfica para vehículos, letreros y locales. Después tocó vestir al propio taller: una web que muestra sus servicios y 26 trabajos con buscador y filtros, y que lleva cada consulta directo a WhatsApp.",
+          "reto": "En la calle, el diseño tiene que calzar con puertas, curvas y remaches, y leerse desde lejos. En la web, el reto fue ordenar años de fotos del taller para que un cliente encuentre un trabajo parecido al suyo y cotice desde el celular.\n\nUna road movie donde cada marca sale a la pista.",
+          "resultados": [],
+          "techCredits": [
+            { "nombre": "Illustrator", "icono": "/icons/illustrator.svg" },
+            { "nombre": "Photoshop", "icono": "/icons/photoshop.svg" },
+            { "nombre": "Astro", "icono": "/icons/astro.svg" },
+            { "nombre": "Tailwind", "icono": "/icons/tailwindcss.svg" },
+            { "nombre": "Cloudflare", "icono": "/icons/cloudflare.svg" }
+          ],
+          "antesDespues": {
+            "antes": "/images/proyectos/imagenartis-antes.webp",
+            "despues": "/images/proyectos/imagenartis-despues.webp",
+            "pie": "Furgón de Dörcher Bier"
+          },
+          "fotos": [
+            "/images/proyectos/imagenartis-foto1.webp",
+            "/images/proyectos/imagenartis-foto2.webp",
+            "/images/proyectos/imagenartis-foto3.webp",
+            "/images/proyectos/imagenartis-foto4.webp"
+          ]
+        }
+      }
     }
   ]
 }

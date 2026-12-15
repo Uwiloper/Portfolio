@@ -25,7 +25,7 @@ const proyectos = defineCollection({
     imagenSocial: ruta.optional(),
     descripcion: z.string().min(1),
     estilo: z.object({
-      tema: z.enum(['default', 'noir', 'tech']),
+      tema: z.enum(['default', 'noir', 'tech', 'taller']),
       paleta: z.object({ primario: color, secundario: color, fondo: color, panel: color, texto: color }),
       tipografia: z.object({ googleFonts: z.string(), titulo: z.string(), etiquetas: z.string(), texto: z.string() }),
       etiquetas: z.object({ sinopsis: z.string(), reto: z.string(), resultados: z.string(), tech: z.string() }),
@@ -45,6 +45,8 @@ const proyectos = defineCollection({
         resultados: z.array(z.object({ valor: z.string(), etiqueta: z.string() })),
         techCredits: z.array(z.object({ nombre: z.string(), icono: ruta })),
         fotos: z.array(ruta),
+        // Comparador que se arrastra: las dos fotos con el mismo encuadre y tamaño
+        antesDespues: z.object({ antes: ruta, despues: ruta, pie: z.string() }).optional(),
       }),
     }),
   }),
