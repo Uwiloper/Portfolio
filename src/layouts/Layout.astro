@@ -310,9 +310,8 @@ const imageURL = new URL(image, Astro.site);
         </div>
 
         <div class="hud-inf flex justify-between items-end font-bold tracking-widest uppercase">
-          <div class="rgb-glitch-text flex items-center gap-3">
-            <span>uwil</span>
-          </div>
+          <!-- El logo es un carácter de la fuente "Uwil Logo" (global.css): así recibe el mismo glitch que los textos -->
+          <div class="rgb-glitch-text"><span class="hud-logo" role="img" aria-label="UWIL">&#xE000;</span></div>
           <div id="vhs-date" class="rgb-glitch-text">MMM. 00 0000</div>
         </div>
       </div>
