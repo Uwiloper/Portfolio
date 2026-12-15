@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import LogoGlitch from '../components/LogoGlitch.astro';
 import contacto from '../data/contacto.json';
 import proyectosData from '../data/proyectos.json';
 // Visitas y velocidad real en los dispositivos de quienes entran (se activan en el panel de Vercel)
@@ -26,7 +27,7 @@ interface Props {
 const {
   title = "Wilmer Carrasco | Portafolio",
   description = "Wilmer Carrasco (Uwil), Developer & Designer. Desarrollo de software nativo y plataformas web modernas, con diseño gráfico y branding visual.",
-  image = "/images/proyectos/lazaro-portada.jpg",
+  image = "/images/uwil-social.jpg", // 1200×630, la que muestran Facebook, WhatsApp, LinkedIn…
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -54,6 +55,9 @@ const imageURL = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Uwil con efecto glitch. Wilmer Carrasco, Developer & Designer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -97,9 +101,13 @@ const imageURL = new URL(image, Astro.site);
         <span class="iv-banda iv-banda-3"></span>
       </div>
       <div class="iv-azul"></div>
-      <!-- Tarjeta de título: emerge inestable de la estática y queda nítida al estabilizarse -->
+      <!-- Tarjeta de título: UWIL salta entre fuentes con la estática; casi sintonizado entra el logo
+           con las franjas desencajadas, se alinea un instante y el glitch lo deja en su diseño final -->
       <div class="iv-titulo">
-        <span class="iv-marca" data-texto="UWIL">UWIL</span>
+        <div class="iv-marca" data-muestra="texto">
+          <span class="iv-texto" data-texto="UWIL">UWIL</span>
+          <LogoGlitch class="iv-logo" />
+        </div>
         <span class="iv-lema">{lema}</span>
       </div>
       <div class="iv-osd">
@@ -126,21 +134,24 @@ const imageURL = new URL(image, Astro.site);
         var inicio = performance.now();
         var SENAL_DESDE = 750;   // ms: termina el azul y entra la señal
         var BUSQUEDA_MIN = 900;  // ms mínimos buscando señal, para que el tracking se alcance a ver
-        var ESTABLE = 750;       // ms de tarjeta de título nítida antes del corte
+        var ESTABLE = 1100;      // ms del golpe de glitch y el logo final antes del corte
         var MAX = 3200;          // nunca más de 3,2 s en total, aunque la carga se demore
         var terminado = false, enSenal = false, inicioSenal = 0;
         var p = 0;               // sintonía de 0 a 1: mueve el tracking, limpia la imagen y calma el título
         var fase = function (f) { intro.setAttribute('data-fase', f); };
 
-        // Mientras hay estática, UWIL salta entre fuentes como canales cambiando; al estabilizarse
-        // se fija en Joyride (la del logo). Solo fuentes del sistema o ya cargadas: nada que descargar.
+        // Al inicio UWIL salta entre fuentes como canales cambiando, hasta que entra el logo.
+        // Solo fuentes del sistema o ya cargadas: nada que descargar.
         var marca = intro.querySelector('.iv-marca');
+        var texto = intro.querySelector('.iv-texto');
+        var LOGO_DESDE = 0.8;    // sintonía (p) a la que el logo reemplaza al texto
         var FUENTES = [
           "'Press Start 2P', monospace",
           "Georgia, 'Times New Roman', serif",
           "'Courier New', Courier, monospace",
           "Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif",
           "'Arial Black', 'Helvetica Neue', sans-serif",
+          "'Joyride', sans-serif",
           "'Trebuchet MS', 'Segoe UI', sans-serif",
           "'Times New Roman', Times, serif",
           "'Lucida Console', Monaco, monospace",
@@ -148,18 +159,40 @@ const imageURL = new URL(image, Astro.site);
         ];
         var relojFuente = 0, ultimaFuente = -1;
         function cambiarFuente() {
-          if (!marca || terminado) return;
+          if (terminado) return;
+          if (p >= LOGO_DESDE || sinMovimiento) { mostrarLogo(); cortar(); return; }
           var i;
           do { i = Math.floor(Math.random() * FUENTES.length); } while (i === ultimaFuente);
           ultimaFuente = i;
-          marca.style.fontFamily = FUENTES[i];
-          marca.style.fontStyle = Math.random() < 0.5 ? 'italic' : 'normal';
-          // Cuanto más sintonizada la señal, más despacio cambia
-          relojFuente = setTimeout(cambiarFuente, 70 + Math.random() * 110 + p * 260);
+          texto.style.fontFamily = FUENTES[i];
+          texto.style.fontStyle = Math.random() < 0.5 ? 'italic' : 'normal';
+          relojFuente = setTimeout(cambiarFuente, 70 + Math.random() * 60);
         }
-        function fijarFuente() {
+        function mostrarLogo() {
           clearTimeout(relojFuente);
-          if (marca) { marca.style.fontFamily = ''; marca.style.fontStyle = ''; }
+          marca.setAttribute('data-muestra', 'logo');
+        }
+
+        // Ya con el logo, las 4 franjas del logo saltan a los lados y su cian/magenta se abre.
+        // A medida que termina de sintonizar (p) saltan menos y más despacio; sin transform queda el diseño final.
+        var franjas = [].slice.call(intro.querySelectorAll('.lg-franja'));
+        var colores = franjas.map(function (f) { return f.querySelector('.lg-cian, .lg-magenta'); });
+        var sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var relojCorte = 0;
+        var azar = function (max) { return (Math.random() * 2 - 1) * max; };
+        function cortar() {
+          if (terminado || sinMovimiento) return;
+          var fuerza = Math.min(1, (1 - p) / (1 - LOGO_DESDE));
+          franjas.forEach(function (f, n) {
+            // En unidades del viewBox (508 de ancho). Una de cada tres franjas se queda quieta
+            f.style.transform = 'translateX(' + (Math.random() < 0.33 ? 0 : azar(64 * fuerza)).toFixed(1) + 'px)';
+            colores[n].style.transform = 'translateX(' + azar(26 * fuerza).toFixed(1) + 'px)';
+          });
+          relojCorte = setTimeout(cortar, 45 + Math.random() * 50);
+        }
+        function soltarCortes() {
+          clearTimeout(relojCorte);
+          franjas.concat(colores).forEach(function (el) { el.style.transform = ''; });
         }
 
         // Carga real: fuentes (40 %), página completa (35 %) e imágenes del fondo (25 %)
@@ -212,17 +245,19 @@ const imageURL = new URL(image, Astro.site);
 
         function estabilizar() {
           if (terminado) return;
-          fijarFuente();
+          mostrarLogo();
+          soltarCortes();
           intro.style.setProperty('--p', '1');
           intro.style.setProperty('--tr', '0');
           fase('estable');
-          setTimeout(terminar, ESTABLE); // lo justo para leer la tarjeta de título nítida
+          setTimeout(terminar, ESTABLE); // el golpe (.5 s, en global.css) y lo justo para leer el logo
         }
         // 4) Corte: entra el sitio con el glitch de cambio de canal y la vista hace su enfoque
         function terminar() {
           if (terminado) return;
           terminado = true;
-          fijarFuente();
+          clearTimeout(relojFuente);
+          soltarCortes();
           try { sessionStorage.setItem('uwil-intro-vista', '1'); } catch (e) { /* sin almacenamiento */ }
           fase('fin');
           var activa = document.querySelector('.nav-label.active');

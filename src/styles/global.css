@@ -69,47 +69,39 @@
 .iv-banda-3 { --bo: .45; height: 14%; animation-duration: 1.6s; animation-delay: -.9s; }
 @keyframes iv-banda { from { top: -15%; transform: skewX(-8deg) translateX(-2%); } to { top: 110%; transform: skewX(6deg) translateX(2%); } }
 
-/* Tarjeta de título: UWIL emerge de la estática (tiembla, se separa en rosa/cian, una franja se
-   rasga con el tracking) y al estabilizarse queda nítida con "Just tasteful" debajo */
-#intro-vcr { --iv-marca: 64px; --iv-lema: 15px; }
-@media (min-width: 768px) { #intro-vcr { --iv-marca: 96px; --iv-lema: 19px; } }
-@media (min-width: 1024px) { #intro-vcr { --iv-marca: calc(118px * var(--escala)); --iv-lema: calc(23px * var(--escala)); } }
+/* Logo UWIL con glitch (LogoGlitch.astro): 4 franjas, colores del original */
+.logo-glitch { display: block; overflow: visible; }
+/* El borde mínimo tapa la línea que deja el suavizado en la unión de dos franjas */
+.lg-blanco { fill: #fff; stroke: #fff; stroke-width: 1.3; }
+.lg-cian { fill: #37bbd3; }
+.lg-magenta { fill: #e72379; }
+
+/* Tarjeta de título: UWIL salta entre fuentes con la estática, entra el logo con las franjas
+   desencajadas (todo lo mueve Layout.astro) y al estabilizarse recibe el golpe de glitch, con "Just tasteful" debajo */
+#intro-vcr { --iv-marca: min(74vw, 340px); --iv-lema: 15px; }
+@media (min-width: 768px) { #intro-vcr { --iv-marca: 430px; --iv-lema: 19px; } }
+@media (min-width: 1024px) { #intro-vcr { --iv-marca: calc(520px * var(--escala)); --iv-lema: calc(23px * var(--escala)); } }
 
 .iv-titulo {
   position: absolute; inset: 0; z-index: 1;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--iv-lema) * 1.1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--iv-lema) * 1.5);
   opacity: 0; pointer-events: none;
 }
-.iv-marca {
-  position: relative; display: block; line-height: 1;
-  font-family: 'Joyride', sans-serif; font-style: italic; font-size: var(--iv-marca); letter-spacing: .06em; color: #fff;
-  transition: text-shadow .35s ease, filter .35s ease;
+/* Texto y logo ocupan la misma celda: al cambiar de uno a otro nada se mueve */
+.iv-marca { display: grid; place-items: center; width: var(--iv-marca); }
+.iv-marca > * { grid-area: 1 / 1; }
+.iv-logo { width: 100%; height: auto; }
+.iv-marca[data-muestra="texto"] .iv-logo,
+.iv-marca[data-muestra="logo"] .iv-texto { visibility: hidden; }
+.iv-texto {
+  position: relative; line-height: 1; white-space: nowrap; color: #fff;
+  font-family: 'Joyride', sans-serif; font-size: calc(var(--iv-marca) * .25); letter-spacing: .04em;
+  text-shadow: 0 0 12px rgba(255, 255, 255, .35);
 }
-/* Copias del texto en rosa y cian, recortadas en franjas: la separación RGB y el "rasgado" */
-.iv-marca::before, .iv-marca::after {
-  content: attr(data-texto); position: absolute; inset: 0; mix-blend-mode: screen; text-shadow: none;
-  transition: transform .35s ease, opacity .35s ease;
-}
-.iv-marca::before { color: #ec4899; clip-path: inset(8% 0 52% 0); transform: translateX(-.07em); }
-.iv-marca::after { color: #22d3ee; clip-path: inset(55% 0 6% 0); transform: translateX(.07em); }
-.iv-lema {
-  font-family: 'Joyride', sans-serif; font-style: italic; font-size: var(--iv-lema);
-  letter-spacing: .02em; color: rgba(255, 255, 255, .68);
-  opacity: 0; transition: opacity .45s ease .12s;
-}
-
-/* Con la estática: inestable */
-/* --j = cuánto tiembla todavía (1 sin señal, 0 sintonizado) */
-#intro-vcr[data-fase="senal"] .iv-titulo { --j: calc(1 - var(--p)); opacity: 1; animation: iv-inestable .32s steps(2) infinite; }
-#intro-vcr[data-fase="senal"] .iv-marca { filter: blur(calc(.6px * (1 - var(--p)))) contrast(1.2); text-shadow: 0 0 12px rgba(255, 255, 255, .35); }
-#intro-vcr[data-fase="senal"] .iv-marca::before { animation: iv-rasgado-a .45s steps(3) infinite; opacity: calc(1 - var(--p) * .5); }
-#intro-vcr[data-fase="senal"] .iv-marca::after { animation: iv-rasgado-b .38s steps(3) infinite; opacity: calc(1 - var(--p) * .5); }
-#intro-vcr[data-fase="senal"] .iv-lema { opacity: calc(.2 + var(--p) * .45); }
-@keyframes iv-inestable {
-  0% { transform: translate(0, 0) skewX(0); opacity: .85; }
-  50% { transform: translate(calc(-.4% * var(--j)), calc(.3% * var(--j))) skewX(calc(-3deg * var(--j))); opacity: calc(1 - .4 * var(--j)); }
-  100% { transform: translate(calc(.3% * var(--j)), calc(-.2% * var(--j))) skewX(calc(2deg * var(--j))); opacity: .9; }
-}
+/* Copias en magenta y cian recortadas en franjas: el "rasgado" mientras cambia de fuente */
+.iv-texto::before, .iv-texto::after { content: attr(data-texto); position: absolute; inset: 0; mix-blend-mode: screen; text-shadow: none; }
+.iv-texto::before { color: #e72379; animation: iv-rasgado-a .45s steps(3) infinite; }
+.iv-texto::after { color: #37bbd3; animation: iv-rasgado-b .38s steps(3) infinite; }
 @keyframes iv-rasgado-a {
   0% { clip-path: inset(8% 0 52% 0); transform: translateX(-.09em); }
   33% { clip-path: inset(40% 0 30% 0); transform: translateX(.05em); }
@@ -120,13 +112,50 @@
   33% { clip-path: inset(15% 0 62% 0); transform: translateX(-.06em); }
   66% { clip-path: inset(30% 0 45% 0); transform: translateX(.11em); }
 }
+.iv-lema {
+  font-family: 'Joyride', sans-serif; font-style: italic; font-size: var(--iv-lema);
+  letter-spacing: .02em; color: rgba(255, 255, 255, .68);
+  opacity: 0; transition: opacity .45s ease .12s;
+}
 
-/* Señal estable: título nítido sobre negro, con brillo suave y la firma debajo */
-#intro-vcr[data-fase="estable"] .iv-titulo,
-#intro-vcr[data-fase="fin"] .iv-titulo { opacity: 1; }
-#intro-vcr[data-fase="estable"] .iv-marca { text-shadow: 0 0 22px rgba(255, 255, 255, .28), 0 0 2px rgba(255, 255, 255, .6); }
-#intro-vcr[data-fase="estable"] .iv-marca::before { transform: translateX(-.015em); opacity: .85; }
-#intro-vcr[data-fase="estable"] .iv-marca::after { transform: translateX(.015em); opacity: .85; }
+/* Con la estática: inestable */
+/* --j = cuánto tiembla todavía (1 sin señal, 0 sintonizado) */
+#intro-vcr[data-fase="senal"] .iv-titulo { --j: calc(1 - var(--p)); opacity: 1; animation: iv-inestable .32s steps(2) infinite; }
+#intro-vcr[data-fase="senal"] .iv-lema { opacity: calc(.2 + var(--p) * .45); }
+@keyframes iv-inestable {
+  0% { transform: translate(0, 0) skewX(0); opacity: .85; }
+  50% { transform: translate(calc(-.4% * var(--j)), calc(.3% * var(--j))) skewX(calc(-3deg * var(--j))); opacity: calc(1 - .4 * var(--j)); }
+  100% { transform: translate(calc(.3% * var(--j)), calc(-.2% * var(--j))) skewX(calc(2deg * var(--j))); opacity: .9; }
+}
+
+/* Señal estable: el logo aparece un instante alineado y blanco, el glitch lo rompe y queda en el
+   diseño final. --o es lo que cada franja está corrida en el original: restarlo la alinea;
+   --g es cuánto se pasa de largo en el golpe */
+#intro-vcr:is([data-fase="estable"], [data-fase="fin"]) .iv-titulo { opacity: 1; }
+.lg-f1 { --o: 7.48px; --g: 30px; }
+.lg-f2 { --o: 13.14px; --g: -22px; }
+.lg-f3 { --o: 7.48px; --g: 16px; }
+.lg-f4 { --o: 1.81px; --g: -34px; }
+#intro-vcr[data-fase="estable"] .lg-franja { animation: iv-golpe .5s step-end both; }
+#intro-vcr[data-fase="estable"] :is(.lg-cian, .lg-magenta) { animation: iv-golpe-color .5s step-end both; }
+@keyframes iv-golpe {
+  0% { transform: translateX(calc(var(--o) * -1)); }
+  32% { transform: translateX(var(--g)); }
+  46% { transform: translateX(calc(var(--g) * -.6)); }
+  58% { transform: none; }
+  78% { transform: translateX(calc(var(--g) * .25)); }
+  88%, 100% { transform: none; }
+}
+@keyframes iv-golpe-color {
+  0% { opacity: 0; transform: none; }
+  32% { opacity: 1; transform: translateX(calc(var(--g) * .6)); }
+  46% { opacity: 1; transform: translateX(calc(var(--g) * -.5)); }
+  58%, 100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro-vcr[data-fase] :is(.iv-titulo, .lg-franja, .lg-cian, .lg-magenta) { animation: none; }
+  .iv-texto::before, .iv-texto::after { animation: none; }
+}
 #intro-vcr:is([data-fase="estable"], [data-fase="fin"]) .iv-lema { opacity: 1; }
 
 /* OSD de la casetera */
