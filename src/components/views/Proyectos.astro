@@ -984,7 +984,11 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
 
         origenDetalle = currentView;
         switchView(currentView, vistaDetalle);
-        abrirCapa('detalle', cerrarDetalleUI);
+        // La barra muestra el enlace propio del proyecto mientras está abierto; al cerrar vuelve el anterior
+        // En la página de un proyecto, al cerrar se vuelve a "Inicio" (la dirección base es /#proyectos)
+        const tituloAntes = document.documentElement.dataset.tituloBase ?? document.title;
+        document.title = `${proyecto.titulo} | Wilmer Carrasco`;
+        abrirCapa('detalle', () => { document.title = tituloAntes; cerrarDetalleUI(); }, `/proyectos/${proyecto.slug}`);
       }
     }).catch(err => console.error("Error al cargar datos:", err));
   }
@@ -1026,4 +1030,11 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
   document.querySelectorAll('.vhs-shelf-item').forEach(item => {
     item.addEventListener('click', () => openProjectDetail(item.getAttribute('data-id'), vistaEstanteria));
   });
+
+  // Página de un proyecto (/proyectos/<slug>): Layout marca cuál en <html data-proyecto> y deja
+  // la dirección base en /#proyectos; aquí se abre su detalle cuando la sección ya se ve
+  const proyectoInicial = document.documentElement.dataset.proyecto;
+  if (proyectoInicial) {
+    setTimeout(() => openProjectDetail(proyectoInicial, vistaCarrusel), 450);
+  }
 </script>
