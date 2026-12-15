@@ -21,6 +21,8 @@ const proyectos = defineCollection({
     colorPrincipal: color,
     imagen1: ruta,
     imagen2: ruta,
+    // Horizontal 1200×630 en JPG para compartir /proyectos/<slug>; sin ella se usa la portada (vertical, sale recortada)
+    imagenSocial: ruta.optional(),
     descripcion: z.string().min(1),
     estilo: z.object({
       tema: z.enum(['default', 'noir', 'tech']),

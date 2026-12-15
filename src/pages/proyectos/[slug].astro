@@ -11,13 +11,14 @@ export async function getStaticPaths() {
 }
 
 const { proyecto } = Astro.props;
-const imagen = proyecto.detalle.portada.imagen || proyecto.imagen1;
+const imagen = proyecto.imagenSocial || proyecto.detalle.portada.imagen || proyecto.imagen1;
 ---
 
 <Layout
   title={`${proyecto.titulo} · ${proyecto.categoria} | Wilmer Carrasco`}
   description={proyecto.descripcion}
   image={imagen}
+  imageAlt={proyecto.imagenSocial ? `${proyecto.titulo}: ${proyecto.categoria}. Dirigido por Uwil` : undefined}
   proyecto={proyecto.id}
 >
   <Portafolio />

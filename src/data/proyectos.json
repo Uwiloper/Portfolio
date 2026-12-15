@@ -7,6 +7,7 @@
     {
       "id": "vhs-02",
       "slug": "inv-lazaro",
+      "imagenSocial": "/images/proyectos/inv-lazaro-social.jpg",
       "titulo": "Inv. Lázaro",
       "categoria": "Ecommerce",
       "año": "2025",
@@ -74,13 +75,14 @@
     {
       "id": "vhs-01",
       "slug": "cheka",
+      "imagenSocial": "/images/proyectos/cheka-social.jpg",
       "titulo": "Cheka",
       "categoria": "Web & app",
       "año": "2026",
       "colorPrincipal": "#1dd382",
       "imagen1": "/images/vhs/cheka-vhs1.webp",
       "imagen2": "/images/vhs/cheka-vhs2.webp",
-      "descripcion": "Validación automática de pagos con Yape, Plin y bancos: una app Android que canta cada cobro y un panel web en tiempo real.",
+      "descripcion": "Cobros y gastos de Yape, Plin y bancos, leídos en automático: una app Android que canta cada movimiento y un panel web en tiempo real.",
       "estilo": {
         "tema": "tech",
         "paleta": {
@@ -98,8 +100,8 @@
         },
         "voz": {
           "quien": "Cheka dice",
-          "frase": "«María Torres te yapeó»",
-          "audios": ["/sonidos/cheka/moneda.wav", "/sonidos/cheka/voz-yape.mp3"]
+          "frase": "«María te yapeó 25 soles»",
+          "audios": ["/sonidos/cheka/moneda.wav", "/sonidos/cheka/voz-keka.mp3"]
         },
         "etiquetas": {
           "sinopsis": "resumen",
@@ -125,7 +127,7 @@
           "badge": "",
           "badgeIcono": "",
           "fraseItalica": "En un mercado lleno de capturas falsas y cajas que no cuadran, alguien tenía que verificar cada pago.",
-          "sinopsis": "Cheka lee en el celular del negocio el aviso real de Yape, Plin, BCP, BBVA y Sip, y lo canta en voz alta al instante. El cajero ya no depende de una captura de pantalla: ve el check verde en su terminal, sin ver el saldo, y el dueño sigue cada cobro en un panel web en tiempo real.",
+          "sinopsis": "Cheka lee en el celular del negocio los avisos reales de 9 billeteras y bancos (Yape, Plin, BCP, BBVA, Sip, Efectiva, Ripley, Compartamos y El Dorado) y los canta en voz alta al instante: lo que entra y también los gastos. El cajero ya no depende de una captura de pantalla: ve el check verde en su terminal, sin ver el saldo, y el dueño sigue cada cobro y cada gasto en un panel web en tiempo real.",
           "reto": "Llevar cada evento de pago desde el teléfono hasta la web en tiempo real, sin exponer datos sensibles del negocio y sin frenar la atención en el punto de venta.\n\nUn tecno-thriller de sincronización y seguridad que valida cada pago sin pestañear.",
           "resultados": [],
           "techCredits": [
