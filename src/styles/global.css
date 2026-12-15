@@ -152,10 +152,6 @@
   46% { opacity: 1; transform: translateX(calc(var(--g) * -.5)); }
   58%, 100% { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #intro-vcr[data-fase] :is(.iv-titulo, .lg-franja, .lg-cian, .lg-magenta) { animation: none; }
-  .iv-texto::before, .iv-texto::after { animation: none; }
-}
 #intro-vcr:is([data-fase="estable"], [data-fase="fin"]) .iv-lema { opacity: 1; }
 
 /* OSD de la casetera */

@@ -160,7 +160,7 @@ const imageURL = new URL(image, Astro.site);
         var relojFuente = 0, ultimaFuente = -1;
         function cambiarFuente() {
           if (terminado) return;
-          if (p >= LOGO_DESDE || sinMovimiento) { mostrarLogo(); cortar(); return; }
+          if (p >= LOGO_DESDE) { mostrarLogo(); cortar(); return; }
           var i;
           do { i = Math.floor(Math.random() * FUENTES.length); } while (i === ultimaFuente);
           ultimaFuente = i;
@@ -177,11 +177,10 @@ const imageURL = new URL(image, Astro.site);
         // A medida que termina de sintonizar (p) saltan menos y más despacio; sin transform queda el diseño final.
         var franjas = [].slice.call(intro.querySelectorAll('.lg-franja'));
         var colores = franjas.map(function (f) { return f.querySelector('.lg-cian, .lg-magenta'); });
-        var sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
         var relojCorte = 0;
         var azar = function (max) { return (Math.random() * 2 - 1) * max; };
         function cortar() {
-          if (terminado || sinMovimiento) return;
+          if (terminado) return;
           var fuerza = Math.min(1, (1 - p) / (1 - LOGO_DESDE));
           franjas.forEach(function (f, n) {
             // En unidades del viewBox (508 de ancho). Una de cada tres franjas se queda quieta
