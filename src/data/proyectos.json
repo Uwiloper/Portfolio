@@ -217,6 +217,86 @@
           ]
         }
       }
+    },
+    {
+      "id": "vhs-04",
+      "slug": "eatoo",
+      "imagenSocial": "/images/proyectos/eatoo-social.jpg",
+      "titulo": "Eatoo",
+      "categoria": "App iOS",
+      "año": "2025",
+      "colorPrincipal": "#d3261b",
+      "imagen1": "/images/vhs/eatoo-vhs1.webp",
+      "imagen2": "/images/vhs/eatoo-vhs2.webp",
+      "descripcion": "App de delivery para iPhone con mapa de restaurantes, carrito, seguimiento de pedidos y un panel de administración sobre PHP y MySQL.",
+      "estilo": {
+        "tema": "thriller",
+        "paleta": {
+          "primario": "#d3261b",
+          "secundario": "#fa4a36",
+          "fondo": "#e9e6dd",
+          "panel": "#f2f0e9",
+          "texto": "#141414"
+        },
+        "tipografia": {
+          "googleFonts": "Anton&family=Inter:wght@400;600;700;800",
+          "titulo": "'Anton', Impact, sans-serif",
+          "etiquetas": "'Inter', system-ui, sans-serif",
+          "texto": "'Inter', system-ui, sans-serif"
+        },
+        "etiquetas": {
+          "sinopsis": "La misión",
+          "reto": "La operación",
+          "resultados": "El informe",
+          "tech": "Reparto"
+        },
+        "sello": "Thriller · 2025 · App iOS",
+        "etiquetaFoto": "EPISODIO"
+      },
+      "detalle": {
+        "lomo": {
+          "codigo": "PR-004",
+          "subtitulo": "App de delivery para iPhone"
+        },
+        "portada": {
+          "imagen": "/images/proyectos/eatoo-portada.webp",
+          "textoBoton": "Ver Demo",
+          "linkBoton": "/demos/eatoo/index.html",
+          "director": "Uwil"
+        },
+        "contraportada": {
+          "badge": "",
+          "badgeIcono": "",
+          "fraseItalica": "Alguien pidió una hamburguesa. Ahora hay que seguirla hasta la puerta.",
+          "sinopsis": "Eatoo es una app de delivery para iPhone que hice como proyecto en ISIL. El cliente encuentra restaurantes cercanos en un mapa, arma su pedido, paga y lo sigue hasta su puerta. El negocio tiene su propio panel para manejar el catálogo, los restaurantes, los usuarios y los pedidos. La app está hecha en SwiftUI y conversa con una API en PHP sobre una base de datos MySQL, alojadas en Alwaysdata.",
+          "reto": "Que la app y la base de datos hablen el mismo idioma: cada pantalla pide solo lo que necesita y cada pedido queda guardado con su detalle, su estado y su cliente. La marca y la base visual parten de un caso de estudio de Behance (Sameer Baig y otros); sobre eso construí las pantallas en SwiftUI, la API, la base de datos y el panel de administración.\n\nUn thriller de espionaje donde el objetivo siempre es tu dirección.",
+          "resultados": [],
+          "techCredits": [
+            {
+              "nombre": "SwiftUI",
+              "icono": "/icons/swift-ave.svg"
+            },
+            {
+              "nombre": "PHP",
+              "icono": "/icons/php.svg"
+            },
+            {
+              "nombre": "MySQL",
+              "icono": "/icons/mysql.svg"
+            },
+            {
+              "nombre": "Alwaysdata",
+              "icono": "/icons/alwaysdata.svg"
+            }
+          ],
+          "fotos": [
+            "/images/proyectos/eatoo-foto1.webp",
+            "/images/proyectos/eatoo-foto2.webp",
+            "/images/proyectos/eatoo-foto3.webp",
+            "/images/proyectos/eatoo-foto4.webp"
+          ]
+        }
+      }
     }
   ]
 }

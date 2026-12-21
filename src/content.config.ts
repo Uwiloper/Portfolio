@@ -25,7 +25,7 @@ const proyectos = defineCollection({
     imagenSocial: ruta.optional(),
     descripcion: z.string().min(1),
     estilo: z.object({
-      tema: z.enum(['default', 'noir', 'tech', 'taller']),
+      tema: z.enum(['default', 'noir', 'tech', 'taller', 'thriller']),
       paleta: z.object({ primario: color, secundario: color, fondo: color, panel: color, texto: color }),
       tipografia: z.object({ googleFonts: z.string(), titulo: z.string(), etiquetas: z.string(), texto: z.string() }),
       etiquetas: z.object({ sinopsis: z.string(), reto: z.string(), resultados: z.string(), tech: z.string() }),

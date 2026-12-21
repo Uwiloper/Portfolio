@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eatoo | Demo</title>
+<meta name="description" content="Demo de Eatoo: app iOS de delivery de comida con catálogo, mapa, carrito, seguimiento de pedidos y panel administrador, más su base de datos MySQL por dentro. Proyecto académico ISIL de Wilmer Carrasco (Uwil).">
+<meta name="theme-color" content="#FA4A36">
+<link rel="icon" type="image/webp" href="img/icon_eatoo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--coral:#FA4A36;--coral2:#E23A27;--ink:light-dark(#22262d,#eef0f3);--mute:light-dark(#6b7280,#9aa1ad);--bg:light-dark(#ffffff,#121419);--card:light-dark(#f5f6f8,#1b1e25);--line:light-dark(#e3e5ea,#2a2e37);--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="mode-biz">
+
+<style>
+.back2{background:#2b3544;color:#d7def5;height:40px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.back2 a{color:inherit;text-decoration:none;display:flex;gap:6px;align-items:center}
+.back2 a:hover span{text-decoration:underline}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.top img{height:34px;width:auto}
+.top h1{font-size:clamp(20px,2.4vw,26px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.blocks{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;padding-bottom:2px;align-items:center}
+.blocks small{color:var(--mute);font-size:13px;flex:none}
+.blocks button{flex:none;font-size:13px;padding:8px 13px;border-radius:99px;background:var(--card);border:0;white-space:nowrap;min-height:36px}
+.blocks button.on{background:var(--coral);color:#fff;font-weight:600}
+</style>
+<div class="back2"><a href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span>Regresar al Portafolio</span></a></div>
+<header class="top">
+  <img src="img/logo_eatoo.webp" alt="Eatoo">
+  <div>
+    <h1>Eatoo · app de delivery para iPhone</h1>
+    <p>Explore la app en el iPhone; a la derecha verá qué resuelve cada pantalla y, si lo desea, cómo funciona por dentro.</p>
+  </div>
+  <nav class="blocks" id="blocks" aria-label="Saltar a un bloque">
+    <small>Ir a</small>
+    <button data-b="intro">1 · Ingreso</button><button data-b="inicio">2 · Descubrir</button><button data-b="producto">3 · Producto</button><button data-b="carrito">4 · Compra</button><button data-b="perfil">5 · Perfil</button><button data-b="admin">6 · Admin</button>
+  </nav>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}}
+.stagecol{background:var(--coral);background-image:radial-gradient(circle at 30% 15%,#ff7a62 0,transparent 55%),radial-gradient(circle at 80% 90%,#d8301e 0,transparent 50%);padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:sticky;top:0;align-self:start;min-height:100vh}
+@media(max-width:1020px){.stagecol{position:relative;min-height:0;padding:20px 8px 24px}}
+@media(max-width:640px){.top{padding:12px 14px;gap:10px}.top p{display:none}.top h1{font-size:19px}.blocks{width:100%;margin:0}.ctl small{display:none}.seg button{padding:8px 11px;font-size:13px}}
+.fit{width:calc(402px*var(--s,1));height:calc(874px*var(--s,1));flex:none}
+.seg{display:flex;background:rgba(255,255,255,.18);border-radius:14px;padding:4px;gap:2px}
+.seg button{border:0;background:none;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;min-height:44px}
+.seg button.on{background:#fff;color:var(--coral2);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.ctl small{font-size:13px;opacity:.9}
+.ghost{border:1px solid rgba(255,255,255,.55);background:none;color:#fff;border-radius:99px;padding:9px 16px;font-size:14px;min-height:44px}
+</style>
+<main>
+<section class="stagecol" aria-label="iPhone interactivo">
+<div class="fit" id="fit">
+
+<style>
+.iphone{width:402px;height:874px;transform:scale(var(--s,1));transform-origin:0 0;border-radius:68px;padding:12px;background:linear-gradient(145deg,#4b4b50,#1d1d20 40%,#3a3a3e);box-shadow:0 0 0 2px #0b0b0c inset,0 30px 60px rgba(70,10,0,.45),0 6px 14px rgba(0,0,0,.25);position:relative}
+.iphone::before{content:"";position:absolute;left:-3px;top:200px;width:3px;height:64px;border-radius:2px;background:#2a2a2d;box-shadow:0 84px 0 #2a2a2d}
+.screen{position:absolute;inset:12px;border-radius:56px;overflow:clip;clip-path:inset(0 round 56px);background:#000;isolation:isolate;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#111;user-select:none;-webkit-user-select:none}
+.screen button:focus-visible,.screen input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(250,74,54,.35)}
+.island{position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;background:#000;border-radius:20px;z-index:60;transition:all .55s var(--ease);display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff;overflow:hidden}
+.island .ic{width:30px;height:30px;border-radius:9px;flex:none;opacity:0;transition:opacity .2s}
+.island .tx{font-size:13px;line-height:1.25;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.island .tx b{display:block;font-size:14px}
+.island.open{width:350px;height:76px;margin-left:-175px;border-radius:38px;top:9px;padding:0 20px}
+.island.open .ic,.island.open .tx{opacity:1;transition-delay:.2s}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 48px;z-index:55;font-weight:600;font-size:16px;color:#fff;transition:color .3s;pointer-events:none}
+.sb.dark{color:#111}
+.sb .r{display:flex;gap:6px;align-items:center}
+.hb{position:absolute;bottom:8px;left:50%;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:#fff;z-index:58;border:0;padding:0;transition:background .3s}
+.hb.dark{background:#111}
+.hb::after{content:"";position:absolute;inset:-16px -10px}
+.layer{position:absolute;inset:0}
+</style>
+<div class="iphone" id="phone">
+<div class="screen" id="screen">
+  <div class="island" id="island"><img class="ic" src="img/icon_eatoo.webp" alt=""><div class="tx" id="islandTx"></div></div>
+  <div class="sb" id="sb"><span id="clock">15:47</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.5 10.5 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.7 1.8l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3ZM8 9.3l2-2a2.8 2.8 0 0 0-4 0l2 2Z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.4" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>
+  </span></div>
+
+<style>
+.wall{background:#141416 url(img/wall.webp) center/cover no-repeat}
+#lock{z-index:40;display:flex;flex-direction:column;align-items:center;color:#fff;touch-action:none;cursor:grab}
+#lock .date{margin-top:84px;font-size:19px;font-weight:600;opacity:.92}
+#lock .time{font-size:96px;font-weight:700;line-height:1;letter-spacing:-.02em;margin-top:2px}
+.noti{margin-top:auto;width:calc(100% - 28px);background:rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-radius:22px;padding:13px 14px;display:flex;gap:11px;text-align:left;border:0;color:#fff;cursor:pointer;transition:transform .2s}
+.noti:active{transform:scale(.97)}
+.noti img{width:38px;height:38px;border-radius:9px}
+.noti b{font-size:14px}.noti span{font-size:14px;line-height:1.3;display:block}
+.noti em{font-style:normal;font-size:12px;opacity:.75;float:right}
+.lkb{display:flex;justify-content:space-between;width:100%;padding:22px 46px 0}
+.lkb i{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.swipe{font-size:14px;margin:12px 0 30px;opacity:.85;animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(-6px);opacity:.55}}
+</style>
+  <div class="layer wall" id="lock">
+    <div class="date" id="lockDate">domingo, 20 de diciembre</div>
+    <div class="time" id="lockTime">15:47</div>
+    <button class="noti" id="noti" aria-label="Abrir notificación de Eatoo">
+      <img src="img/icon_eatoo.webp" alt="">
+      <div><em>ahora</em><b>Eatoo</b><span>¿Hambre? Los platos más pedidos cerca de ti te esperan.</span></div>
+    </button>
+    <div class="lkb"><i><svg width="18" height="22" viewBox="0 0 18 22" fill="#fff"><path d="M4 0h10v4l-2 4v13H6V8L4 4z"/></svg></i><i><svg width="24" height="20" viewBox="0 0 24 20" fill="#fff"><path d="M8 0h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4zm4 6a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></i></div>
+    <div class="swipe">Desliza hacia arriba para abrir</div>
+  </div>
+
+<style>
+#home{z-index:20;padding:70px 22px 0;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 0;justify-items:center}
+.app{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:11.5px;transition:transform .15s}
+.app:active{transform:scale(.9)}
+.app i{width:64px;height:64px;border-radius:15px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.app img{width:64px;height:64px;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.app.star{position:relative}
+.app.star::after{content:"1";position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.srch{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);background:rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:13px;display:flex;gap:5px;align-items:center}
+.dock{position:absolute;left:12px;right:12px;bottom:14px;height:96px;border-radius:36px;background:rgba(255,255,255,.22);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);display:flex;justify-content:space-around;align-items:center}
+</style>
+  <div class="layer wall" id="home" hidden>
+    <div class="grid" id="appGrid"></div>
+    <div class="srch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg>Buscar</div>
+    <div class="dock" id="dock"></div>
+  </div>
+
+<style>
+#app{z-index:30;background:#fff;visibility:hidden;overflow:clip;transition:transform .5s var(--ease),border-radius .5s}
+#app.behind{transform:scale(.93) translateY(10px);border-radius:40px;overflow:hidden}
+.view{position:absolute;inset:0;background:#fff;visibility:hidden;overflow:clip;display:flex;flex-direction:column}
+.view.on{visibility:visible}
+.view.gray{background:#f2f2f7}
+.fade{background:linear-gradient(to top,#ffe3dd 0,#fff 26%)}
+.pad{padding:58px 20px 34px;flex:1;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.pad::-webkit-scrollbar{display:none}
+.pad>*{flex-shrink:0}
+.pad.tbp{padding-bottom:120px}
+.nav{display:flex;align-items:center;min-height:44px;margin:0 -6px 6px;position:relative;flex:none}
+.nav .bk{border:0;background:none;color:#007AFF;font-size:17px;display:flex;align-items:center;gap:5px;padding:8px 6px;z-index:1;letter-spacing:-.01em}
+.nav .bk:active{opacity:.4}
+.nav b{position:absolute;left:76px;right:76px;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .act{margin-left:auto;border:0;background:none;color:#007AFF;font-size:17px;padding:8px 6px;z-index:1;font-weight:600}
+.navbar{position:absolute;left:0;right:0;top:0;height:100px;padding:54px 14px 0;z-index:6;display:flex;align-items:center;transition:background .25s,box-shadow .25s,backdrop-filter .25s;pointer-events:none}
+.navbar>*{pointer-events:auto}
+.navbar .nav{margin:0;width:100%}
+.view.scrolled .navbar{background:rgba(249,249,249,.82);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 .5px 0 rgba(0,0,0,.18)}
+.navbar .nav b{transition:opacity .25s,transform .25s}
+.navbar .nav b.lg{opacity:0;transform:translateY(6px)}
+.view.scrolled .navbar .nav b.lg{opacity:1;transform:none}
+.navbar.dark .bk{color:#fff}
+.pad.hasnav{padding-top:100px}
+.lt1{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:4px 0 16px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px}
+.sec h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em;display:flex;gap:6px;align-items:center}
+.sec button{border:0;background:none;color:#007AFF;font-size:15px;padding:4px}
+.btn{border:0;border-radius:99px;min-height:54px;padding:0 26px;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s var(--ease),filter .2s}
+.btn:active{transform:scale(.96)}
+.btn:disabled{filter:grayscale(1) opacity(.5)}
+.btn.p{background:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(250,74,54,.32)}
+.btn.s{background:#fff;color:#111;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.btn.o{background:#F5A623;color:#fff;box-shadow:0 6px 16px rgba(245,166,35,.35);border-radius:16px}
+.btn.k{background:#111;color:#fff;border-radius:16px}
+.btn.r{border-radius:16px}
+.btn.w{width:100%}
+.lnk{border:0;background:none;color:var(--coral);font-weight:700;font-size:15px;padding:10px}
+.fl{display:block;font-size:15px;font-weight:700;margin:0 0 6px}
+.fd{display:flex;align-items:center;gap:10px;min-height:52px;border-radius:8px;background:#fff;padding:0 14px;margin-bottom:14px;border:1px solid rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}
+.fd:focus-within{border-color:var(--coral);box-shadow:0 0 0 3px rgba(250,74,54,.15)}
+.fd.err{border-color:#e5484d;animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fd svg{flex:none;color:#8e8e93}
+.fd input,.fd select,.fd textarea{border:0;background:none;outline:0;font-size:16px;flex:1;color:#111;min-height:50px;width:100%}
+.fd .eye{border:0;background:none;padding:6px;color:#8e8e93}
+.msg{color:#e5484d;font-size:13px;min-height:18px;margin:-6px 0 8px}
+.or{display:flex;align-items:center;gap:12px;color:#8e8e93;font-size:13px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(0,0,0,.18)}
+.soc{display:flex;justify-content:center;gap:24px}
+.soc button{width:44px;height:44px;border:0;background:none;padding:0}
+.soc img{width:40px;height:40px}
+.foot{text-align:center;color:#8e8e93;font-size:15px;margin-top:auto;padding-top:14px}
+.foot .lnk{color:#FF9500}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.toast{position:absolute;left:50%;bottom:118px;transform:translate(-50%,20px);background:rgba(30,32,38,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:99px;opacity:0;transition:all .35s var(--ease);z-index:50;white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+  <div class="layer" id="app">
+
+    <style>
+    #v-splash{align-items:center;justify-content:center}
+    #v-splash .ic{width:132px;height:132px;border-radius:32px;box-shadow:0 18px 40px rgba(250,74,54,.35)}
+    #v-splash .wm{width:170px;margin-top:22px;opacity:0}
+    #v-splash .dots{position:absolute;bottom:70px;display:flex;gap:7px}
+    #v-splash .dots i{width:8px;height:8px;border-radius:50%;background:var(--coral);opacity:.25;animation:dt 1s infinite}
+    #v-splash .dots i:nth-child(2){animation-delay:.15s}#v-splash .dots i:nth-child(3){animation-delay:.3s}
+    @keyframes dt{40%{opacity:1;transform:translateY(-4px)}}
+    </style>
+    <div class="view fade" id="v-splash" data-sb="dark">
+      <img class="ic" id="splIc" src="img/icon_eatoo.webp" alt="">
+      <img class="wm" id="splWm" src="img/tex_eatoo.webp" alt="Eatoo">
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+
+    <style>
+    .obt{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+    .obt::-webkit-scrollbar{display:none}
+    .obp{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;padding:120px 28px 0;text-align:center}
+    .obp .art{height:300px;display:flex;align-items:center;justify-content:center}
+    .obp img{max-width:310px;max-height:290px}
+    .obp h3{font-size:30px;line-height:1.12;margin:30px 0 10px;font-weight:700}
+    .obp p{color:#555;margin:0;font-size:17px;max-width:320px}
+    .pind{display:flex;gap:8px;justify-content:center}
+    .pind i{height:8px;width:8px;border-radius:8px;background:#d9d9de;transition:all .4s var(--ease)}
+    .pind i.on{width:24px;background:var(--coral)}
+    .obb{display:flex;flex-direction:column;align-items:center;gap:22px;padding:10px 28px 48px}
+    .obb .btn{width:110px;height:56px;padding:0}
+    .obb .sk2{border:0;background:none;color:#8e8e93;font-size:16px;padding:6px 12px;margin-top:-10px}
+    </style>
+    <div class="view" id="v-onboarding" data-sb="dark">
+      <div class="obt" id="obt">
+        <div class="obp"><div class="art"><img src="img/tip1.webp" alt=""></div><h3>Encuentra un Restaurante</h3><p>La opción más rápida para conseguir comida cerca de ti.</p></div>
+        <div class="obp"><div class="art"><img src="img/tip2.webp" alt=""></div><h3>Elige tu comida</h3><p>Los platos más pedidos de tu zona, a un toque.</p></div>
+        <div class="obp"><div class="art"><img src="img/tip3.webp" alt=""></div><h3>Delivery rápido</h3><p>Sigue tu pedido en tiempo real hasta tu puerta.</p></div>
+      </div>
+      <div class="obb">
+        <div class="pind" id="pind"><i class="on"></i><i></i><i></i></div>
+        <button class="btn p" id="obNext" aria-label="Siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="sk2" id="obSkip">Saltar</button>
+      </div>
+    </div>
+
+    <style>
+    #v-intro .pad{align-items:center;text-align:center}
+    #v-intro .lg{width:200px;margin-top:auto}
+    #v-intro .sl{font-size:17px;color:#111;margin:14px 0 0;max-width:260px}
+    #v-intro .row{display:flex;gap:30px;margin-top:auto}
+    #v-intro .row .btn{padding:0 26px;min-height:50px}
+    #v-intro .guest{border:0;background:none;color:#111;font-weight:600;font-size:15px;padding:10px;margin-top:14px}
+    #v-intro .adm{font-size:16px;color:#007AFF;border:0;background:none;padding:8px}
+    </style>
+    <div class="view fade" id="v-intro" data-sb="dark">
+      <div class="pad">
+        <img class="lg" src="img/logo_eatoo.webp" alt="Eatoo">
+        <p class="sl">El delivery de comida más rápido para ti</p>
+        <div class="row">
+          <button class="btn s" data-go="register">Regístrate</button>
+          <button class="btn p" data-go="login">Ingresar</button>
+        </div>
+        <button class="guest" id="asGuest">Explorar como visitante</button>
+        <button class="adm" data-go="login" data-hint="admin">Panel Administrador</button>
+      </div>
+    </div>
+
+    <style>
+    .auth .lg{width:100px;align-self:center;margin:0 0 4px}
+    .auth .sl{text-align:center;color:#8e8e93;font-weight:600;font-size:16px;margin:0 0 18px}
+.quick{display:flex;justify-content:center;gap:18px;margin:-4px 0 18px}
+.quick button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#333;padding:0;transition:transform .2s}
+.quick button:active{transform:scale(.92)}
+.quick img{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--coral)}
+.quick small{font-size:11px;color:#8e8e93;margin-top:-4px}
+.avi{border-radius:50%;object-fit:cover;flex:none;background:#eee}
+    </style>
+    <div class="view fade auth" id="v-login" data-sb="dark">
+      <form class="pad" id="fLogin" novalidate>
+        <div class="nav"><button type="button" class="bk" data-back>‹ Atrás</button></div>
+        <img class="lg" src="img/logo_eatoo.webp" alt="Eatoo">
+        <p class="sl" id="loginSub">El delivery de comida más rápido para ti</p>
+        <div class="quick" id="quick"></div>
+        <label class="fl" for="lUser">Correo o celular</label>
+        <div class="fd"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3.5 9 3l1.8 4.5-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2L21 15l-.5 2.4A2 2 0 0 1 18.6 19C10.4 19 5 13.6 5 5.4a2 2 0 0 1 1.6-1.9Z"/></svg><input id="lUser" autocomplete="off" placeholder="Ingresa tu correo o celular"></div>
+        <label class="fl" for="lPass">Contraseña</label>
+        <div class="fd"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><input id="lPass" type="password" autocomplete="off" placeholder="Ingresa tu Contraseña"><button type="button" class="eye" aria-label="Mostrar contraseña"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="msg" id="lMsg"></div>
+        <button class="btn p w" id="lBtn" type="submit">Ingresar</button>
+        <button type="button" class="lnk" id="demoAcc">Usar una cuenta demo</button>
+        <div class="or">OR</div>
+        <div class="soc"><button type="button" class="nope" aria-label="Facebook"><img src="img/Facebook_icon.webp" alt=""></button><button type="button" class="nope" aria-label="Google"><img src="img/Google_icon.webp" alt=""></button><button type="button" class="nope" aria-label="TikTok"><img src="img/Tiktok_icon.webp" alt=""></button></div>
+        <div class="foot">¿No tienes una Cuenta? <button type="button" class="lnk" data-go="register" data-mode="replace">Regístrate</button></div>
+      </form>
+    </div>
+
+    <style>
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .str{display:flex;gap:4px;margin:-8px 0 12px}
+    .str i{flex:1;height:4px;border-radius:2px;background:#eceef1;transition:background .3s}
+    #v-register h2{text-align:center;font-size:26px;margin:0 0 16px}
+    </style>
+    <div class="view fade auth" id="v-register" data-sb="dark">
+      <form class="pad" id="fReg" novalidate>
+        <div class="nav"><button type="button" class="bk" data-back>‹ Atrás</button></div>
+        <h2>Crea tu cuenta</h2>
+        <div class="two">
+          <div><label class="fl" for="rNom">Nombre</label><div class="fd"><input id="rNom" autocomplete="off" placeholder="Ana"></div></div>
+          <div><label class="fl" for="rApe">Apellido</label><div class="fd"><input id="rApe" autocomplete="off" placeholder="López"></div></div>
+        </div>
+        <label class="fl" for="rMail">Correo</label>
+        <div class="fd"><input id="rMail" type="email" autocomplete="off" placeholder="tucorreo@ejemplo.com"></div>
+        <label class="fl" for="rTel">Celular</label>
+        <div class="fd"><span style="color:#8e8e93">+51</span><input id="rTel" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="9 dígitos"></div>
+        <label class="fl" for="rPass">Contraseña</label>
+        <div class="fd"><input id="rPass" type="password" autocomplete="off" placeholder="Mínimo 8 caracteres"><button type="button" class="eye" aria-label="Mostrar contraseña"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="str" id="str"><i></i><i></i><i></i><i></i></div>
+        <div class="msg" id="rMsg"></div>
+        <button class="btn p w" id="rBtn" type="submit">Registrarse</button>
+        <div class="foot">¿Ya tienes cuenta? <button type="button" class="lnk" data-go="login" data-mode="replace">Ingresar</button></div>
+      </form>
+    </div>
+
+<style>
+.mapw{position:relative;flex:1;overflow:hidden;background:#f2efe9;touch-action:none;cursor:grab}
+.mapw:active{cursor:grabbing}
+.mapi{position:absolute;left:0;top:0;width:1024px;height:1024px;transform-origin:0 0;will-change:transform}
+.mapi img,.mapi svg{position:absolute;inset:0;width:1024px;height:1024px;user-select:none;-webkit-user-drag:none}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins>*{position:absolute;left:0;top:0;will-change:transform}
+.mpin{pointer-events:auto;width:42px;height:42px;margin:-52px 0 0 -21px;border-radius:50%;border:3px solid #fff;padding:0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:box-shadow .2s,border-color .2s}
+.mpin img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mpin::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top:7px solid #fff}
+.mpin.sel::after{border-top-color:var(--coral)}
+.mpin.sel{border-color:var(--coral);box-shadow:0 0 0 4px rgba(250,74,54,.35),0 6px 16px rgba(0,0,0,.35);z-index:3}
+.me{margin:-11px 0 0 -11px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.me i{width:22px;height:22px;border-radius:50%;background:#2f6bff;border:4px solid #fff;box-shadow:0 0 0 0 rgba(47,107,255,.5);animation:me 2s infinite}
+@keyframes me{70%{box-shadow:0 0 0 18px rgba(47,107,255,0)}}
+.me span{background:#fff;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.mctl{position:absolute;right:12px;top:14px;display:flex;flex-direction:column;background:rgba(255,255,255,.92);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.15);overflow:hidden;backdrop-filter:blur(10px)}
+.mctl button{width:44px;height:44px;border:0;background:none;font-size:22px;color:#111;display:grid;place-items:center}
+.mctl button+button{border-top:1px solid #e5e5ea}
+.mctl button:active{background:#f2f2f7}
+.mtag{position:absolute;left:12px;top:14px;right:70px;background:rgba(255,255,255,.92);border-radius:12px;padding:7px 10px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mattr{position:absolute;left:8px;bottom:30px;font-size:10px;color:#555;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:4px}
+.rs .rsc{width:calc(100% + 44px);margin:-26px -22px 14px;height:150px;object-fit:cover;display:block;border-radius:34px 34px 0 0}
+.sheet:has(.rs){padding-top:0}.sheet:has(.rs) .gr{position:relative;z-index:2;margin-top:8px;margin-bottom:0;background:rgba(255,255,255,.8)}
+.rsh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rsh h3{font-size:22px}.rsh p{margin:0}
+.rsm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.rsm span{background:#f4f5f7;border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:15px}
+.rsm span b{display:flex;align-items:center;gap:2px}.rsm small{font-size:11px;color:#8e8e93}
+.rsb{display:grid;gap:3px;margin-bottom:10px}.rsb div{display:flex;align-items:center;gap:8px;font-size:11px;color:#8e8e93}.rsb i{flex:1;height:6px;border-radius:3px;background:#eee;overflow:hidden}.rsb em{display:block;height:100%;background:#F5A623;border-radius:3px}
+.rs h4{margin:8px 0 6px;font-size:17px}
+.rv{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f2}
+.rv b{font-size:14px;display:block}.rv p{margin:2px 0;font-size:14px;color:#333}.rv small{color:#8e8e93;font-size:12px}
+.stx{color:#F5A623;font-size:13px;letter-spacing:1px}.stx i{color:#ddd;font-style:normal}
+.rsa{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:sticky;bottom:-40px;background:#fff;padding:12px 0 6px;margin-top:6px}
+.hdr{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.hdr b{font-size:19px;font-weight:600}
+.hdr .av{margin-left:auto}
+.av{width:42px;height:42px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;border:0;flex:none;font-size:15px}
+.av.g{background:#c7c7cc}.av.k{background:#22262d}
+.srow{display:flex;gap:12px}
+.srow .in{flex:1;height:52px;border-radius:12px;background:#ececf0;display:flex;align-items:center;padding:0 16px;color:#a1a1a8;font-size:17px}
+.srow .in input{border:0;background:none;outline:0;width:100%;font-size:17px;color:#111}
+.srow .go{width:56px;height:52px;border-radius:12px;border:0;background:var(--coral);display:grid;place-items:center;box-shadow:0 4px 10px rgba(250,74,54,.3)}
+.cats{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;width:76px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#007AFF;transition:transform .15s}
+.cats button:active{transform:scale(.93)}
+.cats img{width:76px;height:76px;border-radius:16px;object-fit:cover;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.cats span{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.maprow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.07);border:0;width:100%;text-align:left}
+.maprow i{width:46px;height:46px;border-radius:12px;background:#e8f0ff;display:grid;place-items:center;flex:none}
+.maprow b{display:block;font-weight:500;font-size:17px}.maprow small{color:#8e8e93;font-size:13px}
+.maprow em{margin-left:auto;color:#c7c7cc;font-style:normal;font-size:22px}
+.rcard{display:block;width:100%;text-align:left;border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08);margin-bottom:16px;transition:transform .2s var(--ease);position:relative}
+.rcard:active{transform:scale(.98)}
+.rcard .ph{height:170px;position:relative}
+.rcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:12px;top:12px;background:var(--coral);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px}
+.heart{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15);color:#8e8e93;transition:transform .2s;z-index:2}
+.heart.on{color:#ff3b30}
+.heart:active{transform:scale(.85)}
+.heart.pop{animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.35)}}
+.rcard .bd{padding:12px 16px 14px}
+.rcard h4{margin:0 0 4px;font-size:20px;font-weight:600}
+.meta{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--coral)}
+.meta .st{color:#F5A623}
+.meta span{display:flex;gap:4px;align-items:center}
+.tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tags span{background:#f2f2f7;border-radius:6px;padding:3px 8px;font-size:13px;color:#333}
+.pcard{display:flex;gap:14px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:14px;width:100%;border:0;text-align:left;align-items:center;transition:transform .2s var(--ease);position:relative}
+.pcard:active{transform:scale(.98)}
+.pcard .ph{position:relative;flex:none}
+.pcard .ph img{width:104px;height:104px;border-radius:14px;object-fit:cover;display:block}
+.pcard .heart{width:30px;height:30px;right:6px;top:6px}
+.pcard h4{margin:0 0 2px;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard.bl h4{color:#007AFF}
+.pcard p{margin:0 0 6px;color:#8e8e93;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .meta{font-size:12px;gap:10px}
+.price{display:inline-block;background:var(--coral);color:#fff;font-weight:700;font-size:16px;border-radius:99px;padding:4px 14px;margin-top:8px;box-shadow:0 3px 8px rgba(250,74,54,.3)}
+.empty2{text-align:center;color:#8e8e93;padding:50px 10px}
+.empty2 b{display:block;color:#111;font-size:19px;margin:12px 0 4px}
+</style>
+<style>
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:92px;background:#fff;box-shadow:0 -1px 0 rgba(0,0,0,.05),0 -10px 28px rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 1fr 66px 1fr 1fr;padding:12px 10px 0;align-items:start;z-index:20;transition:transform .5s var(--spring,var(--ease))}
+.tabbar::before{content:"";position:absolute;left:50%;top:-28px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:#fff;box-shadow:0 -8px 18px rgba(0,0,0,.06);z-index:-1}
+.tabbar.off{transform:translateY(120%)}
+.tabbar button:nth-child(3){grid-column:4}.tabbar button:nth-child(4){grid-column:5}
+.tabbar button{border:0;background:none;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;color:#8e8e93;transition:color .25s}
+.tabbar button svg{transition:transform .35s var(--spring,var(--ease))}
+.tabbar button:active svg{transform:scale(.82)}
+.tabbar button.on{color:var(--coral)}
+.tabbar button::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--coral);transform:scale(0);transition:transform .35s var(--spring,var(--ease))}
+.tabbar button.on::after{transform:scale(1)}
+.fab{position:absolute;left:50%;bottom:62px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--coral);border:0;display:grid;place-items:center;z-index:21;box-shadow:0 8px 18px rgba(250,74,54,.45);transition:transform .5s var(--spring,var(--ease))}
+.fab:active{transform:scale(.9)}
+.fab.off{transform:translateY(170px)}
+.fab em{position:absolute;top:-3px;right:-3px;background:#111;color:#fff;font-style:normal;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.fab.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.2)}}
+.cartmsg{position:absolute;left:12px;right:12px;bottom:112px;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;padding:10px 10px 10px 10px;box-shadow:0 12px 34px rgba(0,0,0,.22);transform:translateY(30px) scale(.96);opacity:0;pointer-events:none;transition:transform .5s var(--spring,var(--ease)),opacity .25s}
+.cartmsg.on{transform:none;opacity:1;pointer-events:auto}
+.cartmsg img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+.cartmsg div{flex:1;min-width:0}.cartmsg b{display:block;font-size:14px}.cartmsg small{display:block;font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartmsg button{border:0;background:var(--coral);color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:0 14px;min-height:38px;flex:none;box-shadow:0 4px 10px rgba(250,74,54,.35)}
+.fly{position:absolute;width:56px;height:56px;border-radius:14px;object-fit:cover;z-index:70;pointer-events:none}
+</style>
+    <div id="dyn"></div>
+    <nav class="tabbar off" id="tabbar">
+      <button data-tab="inicio" aria-label="Inicio"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11h2.5v9h5v-6h4v6h5v-9h2.5z"/></svg></button>
+      <button data-tab="favoritos" aria-label="Favoritos"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21Z"/></svg></button>
+      <button data-tab="restaurantes" aria-label="Restaurantes"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18l1 5a3 3 0 0 1-5 1.5A3 3 0 0 1 12 11a3 3 0 0 1-5-.5A3 3 0 0 1 2 9zm1 9h16v8H4zm3 2v4h4v-4z"/></svg></button>
+      <button data-tab="perfil" aria-label="Perfil"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1-5 4.5-7 9-7s8 2 9 7z"/></svg></button>
+    </nav>
+    <button class="fab off" id="fab" aria-label="Carrito"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M2 3h3l2.6 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 7H6.2"/><circle cx="10" cy="20" r="1.4" fill="#fff"/><circle cx="18" cy="20" r="1.4" fill="#fff"/></svg><em id="fabN" hidden>0</em></button>
+    <div class="toast" id="toast"></div>
+
+<style>
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .45s var(--ease);z-index:44;pointer-events:none}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:34px 34px 0 0;z-index:45;padding:10px 22px 40px;transform:translateY(105%);transition:transform .5s var(--ease);max-height:80%;overflow-y:auto}
+.sheet.on{transform:none}
+.sheet .gr{width:40px;height:5px;border-radius:3px;background:#d4d7dc;margin:0 auto 16px}
+.sheet h3{margin:0 0 4px;font-size:21px}
+.sheet p{margin:0 0 14px;color:#6b7280;font-size:14px}
+.acc{width:100%;border:0;background:#f4f5f7;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:10px;transition:transform .15s}
+.acc:active{transform:scale(.98)}
+.acc b{display:block;font-size:15px}.acc small{color:#6b7280;font-size:13px}
+.acc em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--coral);background:#fff0ec;padding:4px 10px;border-radius:99px}
+.alert{position:absolute;left:50%;top:50%;width:270px;margin:-90px 0 0 -135px;background:rgba(242,242,247,.97);border-radius:16px;z-index:47;text-align:center;overflow:hidden;opacity:0;transform:scale(1.15);transition:all .3s var(--ease);pointer-events:none}
+.alert.on{opacity:1;transform:none;pointer-events:auto}
+.alert div{padding:18px 16px 14px}
+.alert b{display:block;font-size:17px}.alert p{margin:4px 0 0;font-size:13px;color:#333}
+.alert nav{display:flex;border-top:1px solid #d1d1d6}
+.alert nav button{flex:1;border:0;background:none;padding:12px;font-size:17px;color:#007AFF}
+.alert nav button+button{border-left:1px solid #d1d1d6}
+.alert nav .red{color:#ff3b30;font-weight:600}
+</style>
+    <div class="dim" id="dim"></div>
+    <div class="sheet" id="sheet"><div class="gr"></div><div id="sheetBody"></div></div>
+    <div class="alert" id="alert"><div><b id="alT"></b><p id="alM"></p></div><nav id="alB"></nav></div>
+  </div>
+  <button class="hb" id="hb" aria-label="Ir a la pantalla de inicio del iPhone"></button>
+</div>
+</div>
+</div>
+<div class="ctl">
+  <small>Entrar directo como</small>
+  <div class="seg" id="seg"><button data-as="guest">Visitante</button><button data-as="cliente">Cliente</button><button data-as="admin">Admin</button></div>
+  <button class="ghost" id="restart">Reiniciar desde el bloqueo</button>
+</div>
+</section>
+
+<style>
+.mode-biz .tec,.mode-tec .biz{display:none!important}
+.modes{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;width:max-content;max-width:100%}
+.modes button{border:0;background:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;color:var(--mute);min-height:44px;display:flex;gap:8px;align-items:center}
+.modes button.on{background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.modes button.on svg{color:var(--coral)}
+.db{padding:28px clamp(16px,3vw,44px) 60px;display:flex;flex-direction:column;gap:22px;max-width:1080px;min-width:0}
+.dbh{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;justify-content:space-between}
+.dbh h2{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+.dbh p{margin:8px 0 0;color:var(--mute);font-size:15.5px;max-width:56ch}
+.conn{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.conn span{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:7px 12px;font-family:ui-monospace,Menlo,monospace}
+.conn i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2);animation:live 2s infinite}
+@keyframes live{50%{box-shadow:0 0 0 6px rgba(22,163,74,.05)}}
+.card{background:var(--card);border-radius:24px;padding:22px;position:relative}
+.lbl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 14px}
+.lbl i{width:22px;height:22px;border-radius:7px;background:var(--coral);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.flash-card{animation:fcard 1.3s var(--ease)}
+@keyframes fcard{0%{box-shadow:0 0 0 0 rgba(250,74,54,.0)}25%{box-shadow:0 0 0 4px rgba(250,74,54,.55),0 20px 50px rgba(250,74,54,.25)}100%{box-shadow:0 0 0 0 rgba(250,74,54,0)}}
+</style>
+<section class="db" id="db" aria-label="Base de datos">
+  <div class="modes" id="modes" role="tablist" aria-label="Tipo de vista">
+    <button data-mode="biz" class="on" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 17V10M11 17V6M16 17v-4M21 17V8"/></svg>Vista cliente</button>
+    <button data-mode="tec" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Vista técnica</button>
+  </div>
+  <div class="dbh biz">
+    <div><h2>Lo que gana el negocio</h2><p>Cada pantalla del iPhone resuelve una necesidad del cliente y aporta un beneficio concreto al negocio.</p></div>
+  </div>
+  <div class="dbh tec">
+    <div><h2>Cómo funciona por dentro</h2><p>Cada toque en el iPhone viaja hasta aquí: qué pantalla es, qué petición hace, qué responde el servidor y qué tablas toca.</p></div>
+    <div class="conn"><span><i></i>mysql://localhost:3306/eatoo_db</span><span><i></i>http://localhost/eatoweb-service/</span></div>
+  </div>
+
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(135deg,var(--coral),#ff7a5c);color:#fff;border-radius:26px;padding:22px 24px;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero .ic{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.hero small{opacity:.85;font-size:13px;font-weight:600}
+.hero h3{margin:2px 0 6px;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.02em}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;font-size:12.5px;align-items:center}
+.crumbs span{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px}
+.crumbs span:last-child{background:#fff;color:var(--coral2);font-weight:700}
+.crumbs em{opacity:.7;font-style:normal}
+.who{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;position:relative;z-index:1}
+.who img,.who b{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid rgba(255,255,255,.6);display:grid;place-items:center;color:var(--coral)}
+.who code{font-size:11px;opacity:.9;background:rgba(0,0,0,.15);border-radius:6px;padding:2px 6px}
+@media(max-width:640px){.hero{grid-template-columns:auto minmax(0,1fr)}.who{grid-column:1/-1;flex-direction:row;justify-content:flex-start}.who img,.who b{width:36px;height:36px}}
+</style>
+  <div class="hero" id="hero">
+    <div class="ic" id="heroIc"></div>
+    <div><small id="heroBlk">Bloque 1 · Ingreso</small><h3 id="heroT">Pantalla de bloqueo</h3><div class="crumbs" id="crumbs"></div></div>
+    <div class="who" id="who"></div>
+  </div>
+
+<style>
+.pipe{position:relative}
+.pnodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative;z-index:1}
+.pnodes.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pn{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}
+.pn .o{width:60px;height:60px;border-radius:20px;background:var(--bg);display:grid;place-items:center;color:var(--coral);box-shadow:0 6px 18px rgba(0,0,0,.08);transition:transform .3s var(--ease),background .3s,color .3s}
+.pn.hit .o{background:var(--coral);color:#fff;transform:scale(1.1)}
+.pn .o{position:relative}.pn .o::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--coral);opacity:0}
+.pn .o.pulse::after{animation:rip .7s ease-out}
+@keyframes rip{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.pn.loc .o{border:2px dashed #a78bfa;color:#7c3aed}
+.pn small{font-size:12px;color:var(--mute)}
+.pn b{font-size:12.5px;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
+#pipeSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#pipeSvg .rail{fill:none;stroke:var(--mute);stroke-opacity:.35;stroke-width:2;stroke-dasharray:5 6}
+#pipeSvg .pk{fill:#16a34a}#pipeSvg .pk2{fill:#2563eb}
+#pipeSvg text{font-size:11px;font-weight:700;font-family:ui-monospace,Menlo,monospace}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+@media(max-width:760px){.rr{grid-template-columns:minmax(0,1fr)}.pnodes,.pnodes.n3{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}}
+.code{background:#16181d;color:#e6e8ec;border-radius:16px;overflow:hidden;min-width:0}
+.code header{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08);color:#aab0bb}
+.code header b{font-size:11px;padding:2px 8px;border-radius:6px;background:#2563eb;color:#fff}
+.code header b.post{background:var(--coral)}.code header b.ok{background:#16a34a}.code header b.loc{background:#7c3aed}.code header b.err{background:#e5484d}
+.code header .cp{margin-left:auto;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;font-size:12px;padding:5px 10px;min-height:30px}
+.code pre{margin:0;padding:12px 14px;font-size:12.5px;line-height:1.6;font-family:ui-monospace,Menlo,monospace;max-height:260px;overflow:auto}
+.jk{color:#8fd3ff}.js{color:#b6e3a1}.jn{color:#ffb86b}.jb{color:#ff8a72}
+.kw{color:#ff8a72;font-weight:700}.pm{color:#8fd3ff}.st{color:#b6e3a1}.cm{color:#7d8592}
+</style>
+<style>
+.bizc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.bizc{grid-template-columns:minmax(0,1fr)}}
+.bz{background:var(--bg);border-radius:20px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.bz i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;font-style:normal}
+.bz small{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.bz p{margin:0;font-size:16px;line-height:1.45}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
+.case div{background:var(--bg);border-radius:18px;padding:16px}
+.case b{display:block;font-size:12.5px;color:var(--coral);margin-bottom:6px;letter-spacing:.02em}
+.case p{margin:0;font-size:15px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{background:var(--bg);border-radius:16px;padding:14px;text-align:center}
+.kpis b{display:block;font-size:28px;line-height:1.1;color:var(--coral);font-weight:800}
+.kpis span{font-size:13px;color:var(--mute)}
+.trip{display:grid;gap:8px;counter-reset:t}
+.trip button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:2px solid transparent;background:var(--bg);border-radius:16px;padding:12px 14px;min-height:56px;transition:border-color .3s,transform .3s var(--ease)}
+.trip button b{width:34px;height:34px;border-radius:11px;background:var(--card);color:var(--coral);display:grid;place-items:center;font-size:14px}
+.trip button span{font-size:14.5px;line-height:1.4}.trip button span strong{display:block;font-size:15.5px}
+.trip button em{font-style:normal;font-size:12px;font-weight:700;color:var(--coral)}
+.trip button.on{border-color:var(--coral);transform:translateX(4px)}.trip button.on b{background:var(--coral);color:#fff}
+.techcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#16181d;color:#fff;border-radius:22px;padding:18px 20px}
+.techcta p{margin:0;font-size:15px;max-width:52ch;color:#cfd3da}.techcta b{color:#fff}
+.techcta button{border:0;background:var(--coral);color:#fff;font-weight:700;border-radius:99px;padding:0 18px;min-height:46px;font-size:14px}
+.mode-biz .who code{display:none}
+</style>
+  <div class="card biz" id="bizCard">
+    <p class="lbl"><i>1</i>Qué resuelve esta pantalla</p>
+    <div class="bizc">
+      <div class="bz"><i style="background:#e8f0ff;color:#2f6bff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i><div><small>Para el cliente</small><p id="bizU"></p></div></div>
+      <div class="bz"><i style="background:#fff0ec;color:var(--coral)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 17V10M11 17V6M16 17v-4M21 17V8"/></svg></i><div><small>Para el negocio</small><p id="bizN"></p></div></div>
+    </div>
+  </div>
+
+  <div class="card biz" id="tripCard">
+    <p class="lbl"><i>2</i>Recorrido del cliente</p>
+    <div class="trip" id="trip"></div>
+  </div>
+
+  <div class="card biz" id="caseCard">
+    <p class="lbl"><i>3</i>Resumen del proyecto</p>
+    <div class="case">
+      <div><b>EL CASO</b><p>Pedir comida a domicilio suele implicar llamadas, cartas desactualizadas y esperas sin información sobre el pedido.</p></div>
+      <div><b>LA SOLUCIÓN</b><p>Una app iOS para encontrar restaurantes cercanos, pedir en pocos pasos y seguir la entrega, con un panel para que el negocio administre catálogo y pedidos.</p></div>
+      <div><b>EL RESULTADO</b><p>Una app nativa completa, desde la portada hasta la base de datos, desarrollada como proyecto académico en ISIL.</p></div>
+    </div>
+    <div class="kpis"><div><b>35</b><span>vistas nativas SwiftUI</span></div><div><b>30</b><span>servicios PHP propios</span></div><div><b>6</b><span>módulos de negocio</span></div><div><b>3</b><span>perfiles: cliente, visitante y admin</span></div></div>
+  </div>
+
+  <div class="techcta biz"><p><b>¿Quiere ver cómo funciona por dentro?</b> La vista técnica muestra la arquitectura, las consultas y la base de datos de cada pantalla.</p><button data-mode="tec">Ver vista técnica</button></div>
+
+  <div class="card pipe tec" id="pipeCard">
+    <p class="lbl"><i>1</i>Recorrido de la petición</p>
+    <div style="position:relative"><svg id="pipeSvg" aria-hidden="true"></svg><div class="pnodes" id="pnodes"></div></div>
+    <div class="rr">
+      <div class="code"><header><b id="reqM">GET</b><span id="reqU">—</span></header><pre id="reqB"></pre></div>
+      <div class="code"><header><b class="ok" id="resM">200</b><span id="resU">Respuesta JSON</span></header><pre id="resB"></pre></div>
+    </div>
+  </div>
+
+  <div class="card tec" id="sqlCard">
+    <p class="lbl"><i>2</i>Consulta SQL</p>
+    <div class="code"><header><b class="post" style="background:#0891b2">MySQL</b><span id="sqlF">eatoo_db</span><button class="cp" id="sqlCp">Copiar</button></header><pre id="sqlB"></pre></div>
+  </div>
+
+<style>
+.erw{position:relative}
+.er{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 46px;position:relative;z-index:1}
+@media(max-width:700px){.er{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}}
+#erSvg{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+#erSvg path{fill:none;stroke:var(--mute);stroke-opacity:.4;stroke-width:2;transition:stroke .3s}
+#erSvg path.on{stroke:var(--coral);stroke-opacity:1;stroke-width:2.5;stroke-dasharray:8 6;animation:flowd 1s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-28}}
+#erSvg text{font-size:12px;font-weight:700;fill:var(--mute)}
+#erSvg text.on{fill:var(--coral)}
+.tb{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;transition:all .4s var(--ease);background:var(--bg)}
+.tb h4{margin:0;padding:9px 12px;font-size:14px;display:flex;justify-content:space-between;gap:6px;transition:all .35s;border-bottom:1px solid var(--line)}
+.tb h4 small{color:var(--mute);font-weight:400}
+.tb ul{list-style:none;margin:0;padding:8px 12px 10px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace;color:var(--mute)}
+.tb li{display:flex;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb li em{font-style:normal;color:var(--coral);width:1.9em;flex:none;font-size:11px}
+.tb li.new{color:var(--coral);font-weight:700}
+.tb.on{border-color:var(--coral);box-shadow:0 12px 30px rgba(250,74,54,.2);transform:translateY(-3px)}
+.tb.on h4{background:var(--coral);color:#fff;border-color:var(--coral)}.tb.on h4 small{color:#ffe3dd}
+.er.focus .tb:not(.on){opacity:.4;filter:grayscale(.6)}
+.tb.ping h4{animation:ping 1.1s}
+@keyframes ping{30%{background:#16a34a;color:#fff}}
+.tb[data-t=categorias]{grid-column:3}@media(max-width:700px){.tb[data-t=categorias]{grid-column:auto}}
+.tb h4 .nw{font-style:normal;font-size:10px;background:#16a34a;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.tb.on h4 .nw{background:#fff;color:#16a34a}
+#erSvg .ring,#archSvg .ring{fill:none;stroke:var(--coral);stroke-width:3}
+#erSvg .edot{fill:var(--coral)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:14px}
+.leg b{color:var(--coral)}
+</style>
+  <div class="card tec" id="erCard">
+    <p class="lbl"><i>3</i>Diagrama entidad-relación · tablas en uso</p>
+    <div class="erw"><svg id="erSvg" aria-hidden="true"></svg><div class="er" id="er"></div></div>
+    <div class="leg"><span><b>PK</b> clave primaria</span><span><b>FK</b> clave foránea</span><span><b>1 — N</b> un registro se relaciona con muchos</span><span>En coral: columna añadida en la demo</span></div>
+  </div>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;line-height:1.45}
+.steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--coral)}
+.tip{background:var(--bg);border-radius:18px;padding:16px;font-size:14.5px;border-left:4px solid var(--coral)}
+.tip b{display:block;color:var(--coral);font-size:13px;margin-bottom:4px}
+.tip .f{display:block;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mute)}
+</style>
+  <div class="card tec" id="howCard">
+    <p class="lbl"><i>4</i>Cómo funciona</p>
+    <div class="how"><ol class="steps" id="steps"></ol><div class="tip" id="tip"></div></div>
+  </div>
+
+<style>
+.live{display:grid;gap:12px}
+.lt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lt button{border:0;background:var(--bg);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;min-height:40px}
+.lt button.on{background:var(--ink);color:var(--bg)}
+.lt select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;min-height:40px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:380px;overflow-y:auto}
+.log li{display:grid;grid-template-columns:64px 74px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.log time{color:var(--mute);font-family:ui-monospace,Menlo,monospace}
+.log .t{font-weight:700;font-size:12px;border-radius:6px;padding:2px 6px;text-align:center;background:var(--card)}
+.log .t.SELECT{color:#2563eb}.log .t.INSERT{color:#16a34a}.log .t.UPDATE{color:#d97706}.log .t.DELETE{color:#e5484d}.log .t.HTTP{color:var(--coral)}.log .t.LOCAL,.log .t.SESIÓN{color:#7c3aed}.log .t.ERROR{color:#e5484d}.log .t.TX{color:#0891b2}
+.log code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.log small{display:block;color:var(--mute);margin-top:2px}
+@media(max-width:600px){.log li{grid-template-columns:auto auto;}.log li>div{grid-column:1/-1}}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--bg)}
+td.h{font-family:ui-monospace,Menlo,monospace;color:var(--mute)}
+tr.flash td{animation:fl 2.4s}
+@keyframes fl{0%,40%{background:rgba(250,74,54,.2)}}
+.tw{max-height:380px;overflow:auto;border-radius:14px;background:var(--bg)}
+.note{font-size:12.5px;color:var(--mute);margin:0}
+</style>
+<style>
+#archSvg{width:100%;height:auto;display:block;overflow:visible}
+#archSvg .grp{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+#archSvg .gt{font-size:12px;font-weight:800;fill:var(--mute);letter-spacing:.04em}
+#archSvg .nd rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:all .3s}
+#archSvg .nd.on rect{stroke:var(--coral);stroke-width:2.5}
+#archSvg .nd.loc rect{stroke-dasharray:5 4}
+#archSvg .nd text{font-size:13px;font-weight:700;fill:var(--ink)}
+#archSvg .nd text.s{font-size:10.5px;font-weight:400;fill:var(--mute);font-family:ui-monospace,Menlo,monospace}
+#archSvg .eg{fill:none;stroke:var(--mute);stroke-opacity:.35;stroke-width:2}
+#archSvg .eg.on{stroke:var(--coral);stroke-opacity:.9;stroke-dasharray:6 6;animation:flowd 1s linear infinite}
+#archSvg .lab{font-size:10.5px;font-weight:700;fill:var(--coral);font-family:ui-monospace,Menlo,monospace}
+#archSvg .d1{fill:#16a34a}#archSvg .d2{fill:#2563eb}
+.archleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.archleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+  <div class="card tec" id="archCard">
+    <p class="lbl"><i>5</i>Arquitectura del sistema</p>
+    <svg id="archSvg" aria-label="Diagrama de arquitectura: app iOS, API PHP y MySQL"></svg>
+    <div class="archleg"><span><i style="background:#16a34a"></i>petición</span><span><i style="background:#2563eb"></i>respuesta JSON</span><span><i style="background:var(--coral)"></i>camino que usa la pantalla actual</span><span>Borde punteado: dato local del teléfono</span></div>
+  </div>
+
+<style>
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mods{grid-template-columns:minmax(0,1fr)}}
+.mod{background:var(--bg);border-radius:20px;padding:16px;border:2px solid transparent;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.mod.on{border-color:var(--coral);box-shadow:0 12px 30px rgba(250,74,54,.15);transform:translateY(-3px)}
+.mod header{display:flex;align-items:center;gap:10px}
+.mod header b{width:30px;height:30px;border-radius:10px;background:var(--card);color:var(--coral);display:grid;place-items:center;font-size:14px;flex:none}
+.mod.on header b{background:var(--coral);color:#fff}
+.mod h4{margin:0;font-size:16px;flex:1}
+.mod header em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--coral);border-radius:99px;padding:2px 8px;display:none}
+.mod.on header em{display:block}
+.mod .fin{font-size:14px;margin:0}.mod .fin strong{color:var(--coral)}
+.mod ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--mute);display:grid;gap:4px}
+.mod .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.mod .tg span{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:var(--card);border-radius:6px;padding:2px 6px}
+.mod button{align-self:flex-start;border:0;background:none;color:var(--coral);font-weight:700;font-size:14px;padding:6px 0;min-height:36px}
+</style>
+  <div class="card tec" id="modCard">
+    <p class="lbl"><i>6</i>Módulos de la app · para qué sirve cada uno</p>
+    <div class="mods" id="mods"></div>
+  </div>
+
+  <div class="card live tec" id="liveCard">
+    <p class="lbl" style="margin:0"><i>7</i>En vivo</p>
+    <div class="lt"><button class="on" data-tab="log">Consola</button><button data-tab="tbl">Ver tabla</button><select id="tblSel" aria-label="Tabla"></select></div>
+    <div id="pLog"><ul class="log" id="log"></ul><div class="empty" id="logEmpty">Aún no hay consultas. Desbloquea el iPhone y abre Eatoo.</div></div>
+    <div id="pTbl" hidden><div class="tw"><table id="tbl"></table></div></div>
+    <p class="note">Base simulada en el navegador con el dump original <code>uwil_eatoo.sql</code>: 50 productos, 15 categorías, 20 restaurantes (renombrados con marcas ficticias) y una muestra de usuarios. Cuentas demo con contraseña <b>demo1234</b>; las claves se muestran como hash bcrypt ilustrativo.</p>
+  </div>
+
+<style>
+.cred{border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--mute);display:grid;gap:4px}
+.cred a{color:var(--coral)}
+</style>
+  <footer class="cred">
+    <span><b style="color:var(--ink)">Proyecto académico ISIL 2025</b> · Desarrollo de apps para iPhone. App SwiftUI, API PHP, base de datos MySQL, historial, seguimiento y administración: Uwil.</span>
+    <span>Marca Eatoo y UI base inspiradas en <a href="https://www.behance.net/gallery/229420607/Food-Delivery-App-UIUX-Case-Study">Food Delivery App UI/UX Case Study</a> (Sameer Baig et al., Behance). Fondo de pantalla basado en el portafolio UWIL. Avatares: DiceBear Notionists (CC0).</span>
+  </footer>
+</section>
+</main>
+
+<style>
+#beam{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1500;overflow:visible}
+#beam path{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(250,74,54,.7))}
+#beam circle{fill:#fff;stroke:var(--coral);stroke-width:4;filter:drop-shadow(0 0 10px rgba(250,74,54,.9))}
+.pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1400;border:0;border-radius:99px;background:#16181d;color:#fff;padding:12px 18px;font-size:14px;font-weight:700;display:none;align-items:center;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);min-height:48px;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.3)}
+.pill.new i{background:var(--coral);animation:live 1s infinite}
+@media(max-width:1020px){.pill{display:flex}}
+</style>
+<svg id="beam" aria-hidden="true"><path id="beamP" d=""/><circle id="beamC" r="7" cx="-50" cy="-50"/></svg>
+<button class="pill" id="pill"><i></i><span id="pillT">Ver base de datos</span></button>
+
+
+<style>
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fi .4s}
+@keyframes fi{from{opacity:0}}
+.modal.out{animation:fo .35s forwards}
+@keyframes fo{to{opacity:0}}
+.mbox{background:#fff;color:#111827;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:32px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:mu .5s var(--ease)}
+@keyframes mu{from{transform:translateY(24px) scale(.97);opacity:0}}
+.mban{height:160px;position:relative;background:linear-gradient(135deg,#1e3a8a,#0f172a);display:grid;place-items:center;overflow:hidden;border-radius:32px 32px 0 0}
+.mban .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.mban .lg{width:96px;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.mbd{padding:30px clamp(20px,5vw,40px) 36px;text-align:center}
+.chip{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 16px;border-radius:99px;border:1px solid #bfdbfe}
+.mbd h2{font-size:clamp(24px,3.4vw,30px);font-weight:900;letter-spacing:-.02em;margin:14px 0 12px;line-height:1.15}
+.mbd > p{color:#4b5563;font-size:17px;line-height:1.6;margin:0 0 20px}
+.mbd .a{color:var(--coral);font-weight:700}.mbd .b{color:#059669;font-weight:700}
+.warn{display:flex;gap:12px;text-align:left;background:#fffbeb;border:1px solid #fde68a;border-radius:18px;padding:14px 16px;margin-bottom:26px;color:#92400e;font-size:13px;font-weight:600;line-height:1.5}
+.warn svg{flex:none;color:#d97706;margin-top:2px}
+.warn b{font-weight:800}
+.go2{border:0;background:var(--coral);color:#fff;border-radius:18px;padding:16px 34px;font-weight:800;font-size:15px;letter-spacing:.08em;display:inline-flex;gap:10px;align-items:center;box-shadow:0 14px 30px rgba(250,74,54,.35);transition:transform .15s;min-height:54px}
+.go2:active{transform:scale(.96)}
+</style>
+<div class="modal" id="isil" role="dialog" aria-modal="true" aria-labelledby="isilT">
+  <div class="mbox">
+    <div class="mban"><img class="bg" src="img/isil-fondo.webp" alt=""><img class="lg" src="img/isil-logo.webp" alt="ISIL"></div>
+    <div class="mbd">
+      <span class="chip">PROYECTO ISIL 2025</span>
+      <h2 id="isilT">App iOS de Delivery · Eatoo</h2>
+      <p>Esta demo simula la app completa. Desde la experiencia del cliente <span class="a">(Ingreso, catálogo, carrito, pago y seguimiento)</span> hasta la gestión interna <span class="b">(Panel administrador y base de datos MySQL)</span>.</p>
+      <div class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20zM12 10v4M12 17h0"/></svg><div><b>¡AVISO!</b><br>Esta demo es una <b>simulación</b> desarrollada para presentación; su código está en <a href="https://github.com/Uwiloper/Portfolio" target="_blank" rel="noopener" style="color:inherit;font-weight:800">GitHub</a>. Todos los datos, restaurantes y perfiles son ficticios. <b>No se realizan cobros reales ni se solicitan datos bancarios verdaderos.</b></div></div>
+      <button class="go2" id="isilGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 4v16l13-8z"/></svg>INICIAR RECORRIDO</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollToPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -271,6 +271,7 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
 <!-- ============================================================ -->
 <!-- TEMAS DEL DETALLE. Global porque el contenido se inyecta por JS. -->
 <!-- Base → "noir" (expediente policial) → "tech" (terminal)          -->
+<!-- → "taller" (base de corte) → "thriller" (serie de espionaje)  -->
 <!-- ============================================================ -->
 <style is:global>
   /* ---------- BASE ---------- */
@@ -531,14 +532,23 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
   #vista-detalle[data-tema="tech"] .detalle-cta { font-family: var(--font-label); }
 
   /* ---------- TEMA TALLER: papel de respaldo del vinilo ---------- */
-  /* Claro a propósito: cuadrícula impresa del papel y cruces de registro, como un pliego listo para cortar */
+  /* Claro a propósito: la base de corte donde se trabaja el vinilo */
   #vista-detalle[data-tema="taller"] .detalle-textura { display: none; }
+  /* Base de corte del taller: verde claro, regla en los bordes, cuadrícula ancha y una diagonal.
+     Pocas líneas y suaves, para que la vista se quede en el texto */
   #vista-detalle[data-tema="taller"] #seccion-contraportada {
     border-color: transparent;
+    --linea: rgba(255, 255, 255, .55);
+    --marca: rgba(38, 74, 58, .38);
     background:
-      linear-gradient(color-mix(in srgb, var(--theme-2) 13%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(90deg, color-mix(in srgb, var(--theme-2) 13%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
-      var(--theme-panel);
+      repeating-linear-gradient(90deg, var(--marca) 0 1px, transparent 1px 12px) 0 0 / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, var(--marca) 0 1px, transparent 1px 60px) 0 0 / 100% 13px no-repeat,
+      repeating-linear-gradient(180deg, var(--marca) 0 1px, transparent 1px 12px) 0 0 / 6px 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--marca) 0 1px, transparent 1px 60px) 0 0 / 13px 100% no-repeat,
+      linear-gradient(to top right, transparent calc(50% - .8px), rgba(255, 255, 255, .45) 50%, transparent calc(50% + .8px)),
+      linear-gradient(var(--linea) 1px, transparent 1px) 0 0 / 60px 60px,
+      linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 60px 60px,
+      radial-gradient(ellipse at 40% 30%, #dce6de, #cbd8ce);
   }
   #vista-detalle[data-tema="taller"] #seccion-lomo { background: var(--theme-color); border-color: var(--theme-color); }
   #vista-detalle[data-tema="taller"] #seccion-lomo .text-theme { color: #fff; }
@@ -578,12 +588,104 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
   #vista-detalle[data-tema="taller"] .detalle-creditos { gap: .5rem 1.1rem; }
   #vista-detalle[data-tema="taller"] .credito-nombre { font-weight: 600; letter-spacing: 0; }
   #vista-detalle[data-tema="taller"] #seccion-portada img { object-position: top; }
-  #vista-detalle[data-tema="taller"] .portada-velo { background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent 32%); }
-  #vista-detalle[data-tema="taller"] .detalle-director { color: rgba(255, 255, 255, .75); }
-  #vista-detalle[data-tema="taller"] .detalle-director strong { color: #fff; }
+  #vista-detalle[data-tema="taller"] .portada-velo { background: none; }
+  #vista-detalle[data-tema="taller"] #wrap-director { display: none; }
   #vista-detalle[data-tema="taller"] .detalle-cta { color: #fff; background: #111214; border-color: #111214; font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; }
   #vista-detalle[data-tema="taller"] .detalle-cta:hover { background: var(--theme-color); border-color: var(--theme-color); }
   #vista-detalle[data-tema="taller"] .detalle-cta svg { color: currentColor; }
+
+  /* ---------- TEMA THRILLER: ficha de serie de espionaje ---------- */
+  /* Niebla clara y grano como el póster, título en Anton, episodios y reparto como en una app de streaming,
+     y lo importante marcado con plumón rojo */
+  #vista-detalle[data-tema="thriller"] .detalle-textura {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 60% 0%, rgba(255, 255, 255, .7), transparent 60%),
+      linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--theme-ink) 12%, transparent));
+  }
+  #vista-detalle[data-tema="thriller"] #seccion-contraportada { background: transparent; border-color: transparent; }
+  #vista-detalle[data-tema="thriller"] #seccion-lomo { background: var(--theme-ink); border-color: var(--theme-ink); }
+  #vista-detalle[data-tema="thriller"] #seccion-lomo .text-theme { color: var(--theme-bg); }
+  #vista-detalle[data-tema="thriller"] #seccion-lomo .bg-theme { background-color: var(--theme-bg); }
+  #vista-detalle[data-tema="thriller"] #seccion-lomo .border-theme { border-color: var(--theme-bg); }
+  #vista-detalle[data-tema="thriller"] .lomo-subtitulo { color: color-mix(in srgb, var(--theme-bg) 70%, transparent); }
+  #vista-detalle[data-tema="thriller"] .lomo-titulo { text-transform: uppercase; letter-spacing: .04em; }
+
+  /* Sello: la línea de datos de la serie, con la clasificación en un recuadro */
+  #vista-detalle[data-tema="thriller"] .detalle-estado { display: flex; justify-content: flex-start; max-width: 760px; width: 100%; margin: 0 auto .6rem; }
+  #vista-detalle[data-tema="thriller"] .detalle-sello { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-label); font-size: .9rem; font-weight: 600; color: color-mix(in srgb, var(--theme-ink) 70%, transparent); }
+  #vista-detalle[data-tema="thriller"] .detalle-sello::before { content: "ISIL"; padding: .05rem .4rem; border: 1.5px solid currentColor; border-radius: 4px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; }
+
+  #vista-detalle[data-tema="thriller"] .detalle-frase { border-left: 0; padding-left: 0; margin-bottom: 1.4rem; font-style: normal; text-transform: uppercase; font-size: clamp(1.9rem, 3vw, 2.9rem); line-height: 1; letter-spacing: .005em; color: var(--theme-ink); text-wrap: balance; }
+  #vista-detalle[data-tema="thriller"] .detalle-frase::before,
+  #vista-detalle[data-tema="thriller"] .detalle-frase::after { content: none; }
+
+  /* Encabezados como en una app de streaming: «La misión ›» */
+  #vista-detalle[data-tema="thriller"] .contra-texto { gap: 1.6rem; }
+  #vista-detalle[data-tema="thriller"] .detalle-label { font-style: normal; font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; color: var(--theme-ink); border-bottom: 0; padding-bottom: 0; margin-bottom: .35rem; }
+  #vista-detalle[data-tema="thriller"] .detalle-label::after { content: " ›"; color: var(--theme-color); }
+  #vista-detalle[data-tema="thriller"] .detalle-texto { font-weight: 400; color: color-mix(in srgb, var(--theme-ink) 82%, transparent); line-height: 1.6; }
+
+  /* Reparto: cada herramienta es una carpeta de informe, de cartulina manila con su pestaña,
+     una hoja asomando y el logo estampado en tinta */
+  #vista-detalle[data-tema="thriller"] .detalle-creditos { gap: 1.2rem 1.4rem; }
+  #vista-detalle[data-tema="thriller"] .credito { position: relative; flex-direction: column; gap: .5rem; padding-top: .6rem; }
+  #vista-detalle[data-tema="thriller"] .credito::before {
+    content: ""; position: absolute; top: .35rem; left: 1.9rem; width: 2.9rem; height: 1.2rem; z-index: 0;
+    background: #fbfaf5; border: 1px solid rgba(60, 45, 20, .14); border-radius: 2px; transform: rotate(3deg); transition: transform .3s;
+  }
+  #vista-detalle[data-tema="thriller"] .credito-icono {
+    position: relative; z-index: 1; width: 5.2rem; height: 3.8rem; border-radius: 0 5px 5px 5px; -webkit-mask: none; mask: none;
+    background: linear-gradient(170deg, #e6d39f, #d6bd82); box-shadow: 0 6px 12px rgba(60, 45, 20, .22), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  #vista-detalle[data-tema="thriller"] .credito-icono::before {
+    content: ""; position: absolute; bottom: calc(100% - 1px); left: 0; width: 46%; height: .6rem;
+    background: #e3cf99; border-radius: 4px 4px 0 0; clip-path: polygon(0 100%, 0 0, 78% 0, 100% 100%);
+  }
+  #vista-detalle[data-tema="thriller"] .credito-icono::after {
+    content: ""; position: absolute; inset: 26% 31%; background: rgba(38, 30, 18, .8);
+    -webkit-mask: var(--icono) center / contain no-repeat; mask: var(--icono) center / contain no-repeat; transition: background .3s;
+  }
+  #vista-detalle[data-tema="thriller"] .credito:hover .credito-icono { transform: translateY(-2px); filter: none; }
+  #vista-detalle[data-tema="thriller"] .credito:hover .credito-icono::after { background: var(--theme-color); }
+  #vista-detalle[data-tema="thriller"] .credito:hover::before { transform: translateY(-5px) rotate(3deg); }
+  #vista-detalle[data-tema="thriller"] .credito-nombre { font-weight: 700; font-size: .78rem; letter-spacing: 0; }
+
+  /* Episodios: las fotos en fila 16:9 con su número */
+  #vista-detalle[data-tema="thriller"] .contra-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  #vista-detalle[data-tema="thriller"] .contra-fotos { order: 1; flex-direction: row; height: auto; gap: .7rem; }
+  #vista-detalle[data-tema="thriller"] .foto-item { aspect-ratio: 16 / 10; border-radius: 10px; background: var(--theme-ink); box-shadow: 0 10px 22px rgba(40, 30, 20, .28); }
+  #vista-detalle[data-tema="thriller"] .foto-item img { opacity: 1; }
+  #vista-detalle[data-tema="thriller"] .foto-item::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); pointer-events: none; }
+  #vista-detalle[data-tema="thriller"] .foto-etiqueta { z-index: 1; left: .55rem; bottom: .4rem; font-family: var(--font-label); font-size: .68rem; font-weight: 800; letter-spacing: .08em; color: #fff; }
+  @media (min-width: 1024px) {
+    /* Portada a la izquierda: arriba a la derecha va REBOBINAR y taparía el título */
+    #vista-detalle[data-tema="thriller"] .detalle-grid { grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1.3fr); grid-template-areas: "portada lomo contra"; }
+  }
+
+  #vista-detalle[data-tema="thriller"] #seccion-portada { background: var(--theme-bg); }
+  #vista-detalle[data-tema="thriller"] #seccion-portada img { object-position: top; }
+  /* El póster ya trae su crédito y su frase: sin velo ni «Dirigido por» encima */
+  #vista-detalle[data-tema="thriller"] .portada-velo { background: none; }
+  #vista-detalle[data-tema="thriller"] #wrap-director { display: none; }
+  /* Botón como el de reproducir: píldora blanca */
+  #vista-detalle[data-tema="thriller"] .detalle-cta { border-radius: 999px; color: var(--theme-ink); background: #fff; border-color: #fff; font-family: var(--font-label); font-weight: 800; letter-spacing: .02em; box-shadow: 0 10px 26px rgba(0, 0, 0, .25); }
+  #vista-detalle[data-tema="thriller"] .detalle-cta:hover { background: var(--theme-ink); border-color: var(--theme-ink); color: #fff; }
+  #vista-detalle[data-tema="thriller"] .detalle-cta svg { color: currentColor; }
+
+  /* Portadas que son un póster completo (taller y thriller): en pantalla ancha entran enteras, sin recortar
+     el logo ni el título, y lo que sobra lo llena la última franja del póster, estirada y desenfocada */
+  @media (min-width: 1024px) {
+    #vista-detalle:is([data-tema="taller"], [data-tema="thriller"]) #seccion-portada::before {
+      content: ""; position: absolute; inset: -60px; z-index: 0; pointer-events: none;
+      background: var(--portada-fondo, none) center bottom / 100% 6000% no-repeat; filter: blur(16px);
+    }
+    #vista-detalle:is([data-tema="taller"], [data-tema="thriller"]) #seccion-portada img { object-fit: contain; object-position: center top; }
+    /* En el póster de Eatoo el botón va sobre la pantalla del iPhone, como un «play», y no tapa la frase de abajo.
+       El póster mide 1200×1545: su alto es 128.7% del ancho */
+    #vista-detalle[data-tema="thriller"] #seccion-portada { container-type: size; }
+    #vista-detalle[data-tema="thriller"] #seccion-portada div:has(> #detalle-portada-btn-desk) { position: absolute; left: 0; right: 0; top: calc(128.7cqw * .79); margin: 0; }
+  }
 
   /* ---------- LAPTOPS DE POCA ALTURA (1366×768, 1280×720) ---------- */
   /* Al final para ganarle a la base y a los temas: todo más compacto y con aire abajo */
@@ -601,6 +703,9 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
     #vista-detalle[data-tema="taller"] .detalle-estado { margin-bottom: .75rem; }
     #vista-detalle[data-tema="tech"] .contra-fotos { height: 6rem; }
     #vista-detalle[data-tema="tech"] .detalle-frase { font-size: clamp(.9rem, 1.2vw, 1.05rem); }
+    #vista-detalle[data-tema="thriller"] .detalle-frase { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin-bottom: 1rem; }
+    #vista-detalle[data-tema="thriller"] .contra-texto { gap: 1.2rem; }
+    #vista-detalle[data-tema="thriller"] .contra-fotos { gap: .5rem; }
   }
 </style>
 
@@ -973,6 +1078,8 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
         // PORTADA
         const imgPort = document.getElementById('detalle-portada-imagen') as HTMLImageElement | null;
         if (imgPort) { imgPort.src = d.portada?.imagen || ""; toggleContent(imgPort, d.portada?.imagen); }
+        // La misma imagen, desenfocada, rellena lo que sobra cuando el póster entra completo
+        document.getElementById('seccion-portada')?.style.setProperty('--portada-fondo', d.portada?.imagen ? `url("${d.portada.imagen}")` : 'none');
 
         const tituloPort = document.getElementById('detalle-portada-titulo');
         if (tituloPort) {
