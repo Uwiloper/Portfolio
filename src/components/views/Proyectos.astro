@@ -272,6 +272,7 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
 <!-- TEMAS DEL DETALLE. Global porque el contenido se inyecta por JS. -->
 <!-- Base → "noir" (expediente policial) → "tech" (terminal)          -->
 <!-- → "taller" (base de corte) → "thriller" (serie de espionaje)  -->
+<!-- → "cubico" (corte del terreno e inventario de Minecraft)      -->
 <!-- ============================================================ -->
 <style is:global>
   /* ---------- BASE ---------- */
@@ -673,14 +674,81 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
   #vista-detalle[data-tema="thriller"] .detalle-cta:hover { background: var(--theme-ink); border-color: var(--theme-ink); color: #fff; }
   #vista-detalle[data-tema="thriller"] .detalle-cta svg { color: currentColor; }
 
-  /* Portadas que son un póster completo (taller y thriller): en pantalla ancha entran enteras, sin recortar
+  /* ---------- TEMA CÚBICO: corte del terreno e inventario de Minecraft ---------- */
+  /* Se baja del pasto a la tierra y a la piedra; las herramientas van en casillas y las fotos, como mapas en su marco */
+  #vista-detalle[data-tema="cubico"] .detalle-textura { display: none; }
+  #vista-detalle[data-tema="cubico"] #seccion-contraportada {
+    border-color: transparent; padding-top: 5.2rem;
+    background:
+      conic-gradient(from 0deg at 50% 50%, #5f9c3d 0 25%, #4f8a34 0 50%, #6fb544 0 75%, #568f38 0) 0 0 / 32px 16px repeat-x,
+      conic-gradient(from 90deg at 12px 14px, transparent 0 75%, #4f8a34 0) 0 16px / 48px 14px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' fill-opacity='0.16' d='M0 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM6 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM1 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1z'/%3E%3Cpath fill='%23ffdca8' fill-opacity='0.07' d='M2 0h1v1h-1zM3 0h1v1h-1zM13 0h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM15 3h1v1h-1zM11 4h1v1h-1zM9 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM14 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM7 14h1v1h-1zM14 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1z'/%3E%3Cpath fill='%23000001' fill-opacity='0.08' d='M6 0h1v1h-1zM14 0h1v1h-1zM3 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM1 2h1v1h-1zM4 2h1v1h-1zM14 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM5 5h1v1h-1zM12 5h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM8 8h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM15 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1z'/%3E%3C/svg%3E") 0 0 / 128px 128px,
+      linear-gradient(#4a3324 0 58%, #3c2b20 58% 76%, #32353c 76%);
+  }
+  #vista-detalle[data-tema="cubico"] #seccion-lomo { border-color: #1b1c22; background: linear-gradient(#5f9c3d 0 30px, #3a291e 30px 76%, #282a31 76%); }
+  #vista-detalle[data-tema="cubico"] #seccion-lomo .text-theme { color: var(--theme-ink); }
+  #vista-detalle[data-tema="cubico"] .lomo-titulo { letter-spacing: .04em; }
+  #vista-detalle[data-tema="cubico"] #detalle-lomo-codigo { margin-top: 1.6rem; }
+
+  /* La frase amarilla inclinada del menú principal */
+  #vista-detalle[data-tema="cubico"] .detalle-sello {
+    display: block; position: absolute; top: 2.5rem; right: 1.5rem; z-index: 3; pointer-events: none;
+    font-family: var(--font-label); font-size: 1.2rem; color: #ffff4d; text-shadow: 2px 2px 0 #3f3f10;
+    transform: rotate(-8deg); animation: chispa 1s ease-in-out infinite alternate;
+  }
+  @keyframes chispa { to { transform: rotate(-8deg) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { #vista-detalle[data-tema="cubico"] .detalle-sello { animation: none; } }
+
+  #vista-detalle[data-tema="cubico"] .detalle-frase { border-left: 0; padding: 0; margin-bottom: 1.6rem; max-width: 24ch; font-style: normal; font-size: clamp(1.6rem, 2.5vw, 2.4rem); line-height: 1.1; color: #fff; text-shadow: 3px 3px 0 rgba(0, 0, 0, .55); }
+  #vista-detalle[data-tema="cubico"] .detalle-frase::before,
+  #vista-detalle[data-tema="cubico"] .detalle-frase::after { content: none; }
+  #vista-detalle[data-tema="cubico"] .contra-texto { gap: 1.4rem; }
+  #vista-detalle[data-tema="cubico"] .detalle-label { font-style: normal; font-size: 1.3rem; line-height: 1; letter-spacing: 0; border-bottom: 0; padding-bottom: 0; margin-bottom: .4rem; text-shadow: 2px 2px 0 rgba(0, 0, 0, .5); }
+  #vista-detalle[data-tema="cubico"] .detalle-texto { font-weight: 400; line-height: 1.6; color: color-mix(in srgb, var(--theme-ink) 92%, transparent); }
+
+  /* Barra de objetos: una casilla por herramienta */
+  #vista-detalle[data-tema="cubico"] .detalle-creditos { gap: .9rem 1rem; }
+  #vista-detalle[data-tema="cubico"] .credito { flex-direction: column; gap: .4rem; }
+  #vista-detalle[data-tema="cubico"] .credito-icono {
+    position: relative; width: 3.6rem; height: 3.6rem; -webkit-mask: none; mask: none; background: #8b8b8b;
+    box-shadow: inset 4px 4px 0 #373737, inset -4px -4px 0 #fff;
+  }
+  #vista-detalle[data-tema="cubico"] .credito-icono::after { content: ""; position: absolute; inset: 24%; background: #22242d; -webkit-mask: var(--icono) center / contain no-repeat; mask: var(--icono) center / contain no-repeat; }
+  #vista-detalle[data-tema="cubico"] .credito:hover .credito-icono { transform: none; filter: none; background: #b9b9b9; }
+  #vista-detalle[data-tema="cubico"] .credito-nombre { font-size: .8rem; letter-spacing: 0; }
+
+  /* Mapas en su marco de madera */
+  #vista-detalle[data-tema="cubico"] .contra-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  #vista-detalle[data-tema="cubico"] .contra-fotos { flex-direction: row; height: auto; gap: .8rem; }
+  #vista-detalle[data-tema="cubico"] .foto-item { aspect-ratio: 16 / 10; border: 6px solid #8a6238; background: #22242d; box-shadow: inset 0 0 0 2px #0006, 0 0 0 3px #3b2715, 5px 6px 0 3px rgba(0, 0, 0, .35); transition: border-color .2s; }
+  #vista-detalle[data-tema="cubico"] .foto-item:hover, #vista-detalle[data-tema="cubico"] .foto-item:focus-visible { border-color: var(--theme-color); }
+  #vista-detalle[data-tema="cubico"] .foto-item img { opacity: 1; }
+  #vista-detalle[data-tema="cubico"] .foto-item:hover img { transform: none; }
+  #vista-detalle[data-tema="cubico"] .foto-etiqueta { display: none; }
+
+  #vista-detalle[data-tema="cubico"] #seccion-portada img { object-position: center; }
+  #vista-detalle[data-tema="cubico"] .portada-velo { background: none; }
+  #vista-detalle[data-tema="cubico"] #wrap-director { display: none; }
+  /* Botón de pasto, como los de la web */
+  #vista-detalle[data-tema="cubico"] .detalle-cta { border: 3px solid #16181d; border-radius: 0; color: #fff; background: #33691e; box-shadow: inset 0 4px 0 #ffffff4d, inset 0 -5px 0 #0005; font-size: 1.1rem; text-transform: none; letter-spacing: 0; text-shadow: 2px 2px 0 #0008; backdrop-filter: none; }
+  #vista-detalle[data-tema="cubico"] .detalle-cta:hover { background: #417f27; border-color: #fff; }
+  #vista-detalle[data-tema="cubico"] .detalle-cta svg { display: none; }
+  @media (max-width: 1023px) {
+    #vista-detalle[data-tema="cubico"] .contra-fotos { flex-wrap: wrap; }
+    #vista-detalle[data-tema="cubico"] .foto-item { flex: 1 1 40%; }
+    #vista-detalle[data-tema="cubico"] .contra-texto { padding-bottom: 1rem; }
+  }
+  /* fin cúbico */
+
+
+  /* Portadas que son un póster completo (taller, thriller y cúbico): en pantalla ancha entran enteras, sin recortar
      el logo ni el título, y lo que sobra lo llena la última franja del póster, estirada y desenfocada */
   @media (min-width: 1024px) {
-    #vista-detalle:is([data-tema="taller"], [data-tema="thriller"]) #seccion-portada::before {
+    #vista-detalle:is([data-tema="taller"], [data-tema="thriller"], [data-tema="cubico"]) #seccion-portada::before {
       content: ""; position: absolute; inset: -60px; z-index: 0; pointer-events: none;
       background: var(--portada-fondo, none) center bottom / 100% 6000% no-repeat; filter: blur(16px);
     }
-    #vista-detalle:is([data-tema="taller"], [data-tema="thriller"]) #seccion-portada img { object-fit: contain; object-position: center top; }
+    #vista-detalle:is([data-tema="taller"], [data-tema="thriller"], [data-tema="cubico"]) #seccion-portada img { object-fit: contain; object-position: center top; }
     /* En el póster de Eatoo el botón va sobre la pantalla del iPhone, como un «play», y no tapa la frase de abajo.
        El póster mide 1200×1545: su alto es 128.7% del ancho */
     #vista-detalle[data-tema="thriller"] #seccion-portada { container-type: size; }
@@ -706,6 +774,15 @@ const carruselInfinito = Array.from({ length: copias }, () => data.proyectos).fl
     #vista-detalle[data-tema="thriller"] .detalle-frase { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin-bottom: 1rem; }
     #vista-detalle[data-tema="thriller"] .contra-texto { gap: 1.2rem; }
     #vista-detalle[data-tema="thriller"] .contra-fotos { gap: .5rem; }
+    #vista-detalle[data-tema="cubico"] #seccion-contraportada { padding-top: 4.2rem; }
+    #vista-detalle[data-tema="cubico"] .detalle-frase { max-width: 36ch; font-size: clamp(1.4rem, 2vw, 1.75rem); margin-bottom: .9rem; }
+    #vista-detalle[data-tema="cubico"] .contra-texto { gap: .8rem; padding-bottom: 1.5rem; -webkit-mask-image: none; mask-image: none; }
+    #vista-detalle[data-tema="cubico"] .detalle-label { font-size: 1.15rem; margin-bottom: .2rem; }
+    #vista-detalle[data-tema="cubico"] .detalle-texto { line-height: 1.5; max-width: 74ch; }
+    #vista-detalle[data-tema="cubico"] .credito-icono { width: 2.7rem; height: 2.7rem; }
+    /* El póster sube para que el botón no tape su frase */
+    #vista-detalle[data-tema="cubico"] #seccion-portada img { height: calc(100% - 4.6rem); }
+    #vista-detalle[data-tema="cubico"] #seccion-portada div:has(> #detalle-portada-btn-desk) { margin-bottom: -1.6rem; }
   }
 </style>
 

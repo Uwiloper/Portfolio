@@ -297,6 +297,90 @@
           ]
         }
       }
+    },
+    {
+      "id": "vhs-05",
+      "slug": "minecrartis",
+      "imagenSocial": "/images/proyectos/minecrartis-social.jpg",
+      "titulo": "Minecrartis",
+      "categoria": "Web y server",
+      "año": "2026",
+      "colorPrincipal": "#6fb544",
+      "imagen1": "/images/vhs/minecrartis-vhs1.webp",
+      "imagen2": "/images/vhs/minecrartis-vhs2.webp",
+      "descripcion": "Server privado de Minecraft con mods y su propia web: portada 3D de bloques, perfiles con estadísticas, guía en forma de libro y panel de administración.",
+      "estilo": {
+        "tema": "cubico",
+        "paleta": {
+          "primario": "#ffd35c",
+          "secundario": "#6fb544",
+          "fondo": "#22242d",
+          "panel": "#3a291e",
+          "texto": "#fff8e6"
+        },
+        "tipografia": {
+          "googleFonts": "Pixelify+Sans:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700",
+          "titulo": "'Pixelify Sans', monospace",
+          "etiquetas": "'Pixelify Sans', monospace",
+          "texto": "'Atkinson Hyperlegible', system-ui, sans-serif"
+        },
+        "etiquetas": {
+          "sinopsis": "El mundo",
+          "reto": "La aventura",
+          "resultados": "Logros",
+          "tech": "Inventario"
+        },
+        "sello": "¡Hay elefantes!",
+        "etiquetaFoto": "MAPA"
+      },
+      "detalle": {
+        "lomo": {
+          "codigo": "PR-005",
+          "subtitulo": "Server de Minecraft y su web"
+        },
+        "portada": {
+          "imagen": "/images/proyectos/minecrartis-portada.webp",
+          "textoBoton": "Visitar la web",
+          "linkBoton": "https://minecraft.imagenartis.com",
+          "director": "Uwil"
+        },
+        "contraportada": {
+          "badge": "",
+          "badgeIcono": "",
+          "fraseItalica": "Primero era un server para jugar con amigos. Terminó con web, panel y tren propio.",
+          "sinopsis": "Minecrartis es un server privado de Minecraft con 39 mods, pensado para cinco amigos. Alrededor construí su web. La portada es una isla 3D de bloques que cambia entre día, tarde y noche según la hora de Lima. Cada jugador tiene un perfil con su personaje, sus estadísticas y su inventario, y aprende a entrar con una guía que se hojea como un libro.",
+          "reto": "Que cualquiera del grupo pueda entrar sin pedir ayuda, y que yo pueda manejar todo desde el navegador. El panel aprueba solicitudes, asigna rangos, envía anuncios y edita los textos de la página. Conversa con el juego en vivo y corre en un servidor casero, sin puertos abiertos en el router.\n\nUna aventura de mundo abierto donde el mapa lo dibujan los jugadores.",
+          "resultados": [],
+          "techCredits": [
+            {
+              "nombre": "Node.js",
+              "icono": "/icons/nodejs.svg"
+            },
+            {
+              "nombre": "SQLite",
+              "icono": "/icons/sqlite.svg"
+            },
+            {
+              "nombre": "WebGL",
+              "icono": "/icons/webgl.svg"
+            },
+            {
+              "nombre": "Docker",
+              "icono": "/icons/docker.svg"
+            },
+            {
+              "nombre": "Cloudflare",
+              "icono": "/icons/cloudflare.svg"
+            }
+          ],
+          "fotos": [
+            "/images/proyectos/minecrartis-foto1.webp",
+            "/images/proyectos/minecrartis-foto2.webp",
+            "/images/proyectos/minecrartis-foto3.webp",
+            "/images/proyectos/minecrartis-foto4.webp"
+          ]
+        }
+      }
     }
   ]
 }
