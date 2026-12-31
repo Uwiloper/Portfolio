@@ -350,7 +350,7 @@
           "badgeIcono": "",
           "fraseItalica": "Un server para cinco amigos que terminó con mundo propio.",
           "sinopsis": "Quería jugar Minecraft con mis amigos sin explicarle a cada uno cómo entrar. Armé el server con 39 mods y le construí su web. Al abrirla aparece una isla 3D de bloques que cambia con la hora: de día pasa el tren y de noche se encienden las ventanas.",
-          "reto": "Cada jugador pide acceso, sigue una guía que se hojea como un libro y tiene un perfil con su personaje, sus logros y su inventario. Yo apruebo, doy rangos y mando anuncios desde un panel conectado al juego en vivo. Todo corre en un servidor casero, sin puertos abiertos en el router.",
+          "reto": "Cada jugador pide acceso, sigue una guía que se hojea como un libro y tiene un perfil con su personaje, sus logros y su inventario. Cuando alguien entra a jugar, a los demás les llega un aviso. Yo apruebo, doy rangos y les doy un toque para que se conecten, desde un panel unido al juego en vivo. Todo corre en un servidor casero, sin puertos abiertos en el router.",
           "resultados": [],
           "techCredits": [
             {
@@ -380,7 +380,10 @@
             "/images/proyectos/minecrartis-foto3.webp",
             "/images/proyectos/minecrartis-foto4.webp",
             "/images/proyectos/minecrartis-foto5.webp",
-            "/images/proyectos/minecrartis-foto6.webp"
+            "/images/proyectos/minecrartis-foto6.webp",
+            "/images/proyectos/minecrartis-foto7.webp",
+            "/images/proyectos/minecrartis-foto8.webp",
+            "/images/proyectos/minecrartis-foto9.webp"
           ]
         }
       }
