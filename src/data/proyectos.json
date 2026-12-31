@@ -331,6 +331,7 @@
           "tech": "Inventario"
         },
         "sello": "¡Hay elefantes!",
+        "logo": "/images/proyectos/minecrartis-logo.webp",
         "etiquetaFoto": "MAPA"
       },
       "detalle": {
@@ -347,9 +348,9 @@
         "contraportada": {
           "badge": "",
           "badgeIcono": "",
-          "fraseItalica": "Primero era un server para jugar con amigos. Terminó con web, panel y tren propio.",
-          "sinopsis": "Minecrartis es un server privado de Minecraft con 39 mods, pensado para cinco amigos. Alrededor construí su web. La portada es una isla 3D de bloques que cambia entre día, tarde y noche según la hora de Lima. Cada jugador tiene un perfil con su personaje, sus estadísticas y su inventario, y aprende a entrar con una guía que se hojea como un libro.",
-          "reto": "Que cualquiera del grupo pueda entrar sin pedir ayuda, y que yo pueda manejar todo desde el navegador. El panel aprueba solicitudes, asigna rangos, envía anuncios y edita los textos de la página. Conversa con el juego en vivo y corre en un servidor casero, sin puertos abiertos en el router.\n\nUna aventura de mundo abierto donde el mapa lo dibujan los jugadores.",
+          "fraseItalica": "Un server para cinco amigos que terminó con mundo propio.",
+          "sinopsis": "Quería jugar Minecraft con mis amigos sin explicarle a cada uno cómo entrar. Armé el server con 39 mods y le construí su web. Al abrirla aparece una isla 3D de bloques que cambia con la hora: de día pasa el tren y de noche se encienden las ventanas.",
+          "reto": "Cada jugador pide acceso, sigue una guía que se hojea como un libro y tiene un perfil con su personaje, sus logros y su inventario. Yo apruebo, doy rangos y mando anuncios desde un panel conectado al juego en vivo. Todo corre en un servidor casero, sin puertos abiertos en el router.",
           "resultados": [],
           "techCredits": [
             {
@@ -377,7 +378,9 @@
             "/images/proyectos/minecrartis-foto1.webp",
             "/images/proyectos/minecrartis-foto2.webp",
             "/images/proyectos/minecrartis-foto3.webp",
-            "/images/proyectos/minecrartis-foto4.webp"
+            "/images/proyectos/minecrartis-foto4.webp",
+            "/images/proyectos/minecrartis-foto5.webp",
+            "/images/proyectos/minecrartis-foto6.webp"
           ]
         }
       }

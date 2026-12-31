@@ -30,6 +30,8 @@ const proyectos = defineCollection({
       tipografia: z.object({ googleFonts: z.string(), titulo: z.string(), etiquetas: z.string(), texto: z.string() }),
       etiquetas: z.object({ sinopsis: z.string(), reto: z.string(), resultados: z.string(), tech: z.string() }),
       sello: z.string().optional(),
+      // Nombre del proyecto dibujado (PNG o WebP sin fondo): encabeza la ficha
+      logo: ruta.optional(),
       etiquetaFoto: z.string().optional(),
       voz: z.object({ quien: z.string(), frase: z.string(), audios: z.array(ruta).min(1) }).optional(),
     }),
